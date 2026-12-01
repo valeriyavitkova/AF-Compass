@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AF Compass</title>
+<meta name="description" content="A guide to university life on the BSc Accounting and Finance degree at Bayes Business School.">
+<meta name="theme-color" content="#1d3a8a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AF Compass">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: a phone-width app column centred on the page; sticky header, scrolling content, fixed five-tab bar. */
+:root{
+  --bg:#f3f5f9;--surface:#ffffff;--surface-2:#e9edf4;--fg:#15202e;--fg-2:#54607a;--line:#d8deea;
+  --accent:#1d3a8a;--accent-fg:#ffffff;--accent-soft:#e3e9f8;
+  --academic:#4356c9;--employ:#0f8a7e;--personal:#c2731a;--social:#c64a6b;--good:#1f8a4c;
+  --must:#b42318;--must-soft:#fbe9e7;
+  --display:"Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --radius:14px;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f141d;--surface:#18202c;--surface-2:#222b3a;--fg:#e8ecf4;--fg-2:#9ba6bd;--line:#2d3748;
+    --accent:#8fa6ea;--accent-fg:#0f141d;--accent-soft:#243052;
+    --academic:#8b97ee;--employ:#3fc0b2;--personal:#e59a4a;--social:#e87a98;--good:#4fc27a;
+    --must:#f97066;--must-soft:#3a2321;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f141d;--surface:#18202c;--surface-2:#222b3a;--fg:#e8ecf4;--fg-2:#9ba6bd;--line:#2d3748;
+  --accent:#8fa6ea;--accent-fg:#0f141d;--accent-soft:#243052;
+  --academic:#8b97ee;--employ:#3fc0b2;--personal:#e59a4a;--social:#e87a98;--good:#4fc27a;
+  --must:#f97066;--must-soft:#3a2321;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+img{max-width:100%}
+[hidden]{display:none!important}
+.app{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.02em;flex:none}
+.brand h1{font-size:17px;font-weight:700;white-space:nowrap}
+.brand small{display:block;font-family:var(--body);font-size:11.5px;color:var(--fg-2);font-weight:400;white-space:nowrap}
+.yearpick{display:flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px;flex:none}
+.yearpick button{border:0;background:transparent;border-radius:999px;padding:5px 9px;font-size:12.5px;font-weight:600;color:var(--fg-2)}
+.yearpick button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{flex:1;padding-bottom:92px;display:flex;flex-direction:column;gap:14px}
+.view{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{font-size:15px;font-weight:700;margin-bottom:8px}
+.card p.lead{margin:0 0 10px;color:var(--fg-2);font-size:13.5px}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-2);font-weight:600}
+.hero{background:var(--accent);color:var(--accent-fg);border:0}
+.hero .eyebrow{color:var(--accent-fg);opacity:.75}
+.hero h2{font-size:24px;font-weight:800;margin:4px 0 6px}
+.hero p{margin:0;opacity:.9}
+.hero .btn{background:rgba(255,255,255,.16);color:var(--accent-fg);border-color:rgba(255,255,255,.4)}
+.progress{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:14px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent-fg);border-radius:3px}
+.strands{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.strand{border-radius:12px;padding:12px;background:var(--surface-2);border-left:4px solid var(--c);min-width:0}
+.strand b{display:block;font-family:var(--display);font-size:12.5px;color:var(--c);margin-bottom:3px}
+.strand span{font-size:13px;color:var(--fg)}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
+.ev{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.evlist .ev:first-child{border-top:0;padding-top:0}
+.ev .d{min-width:46px;text-align:center;background:var(--surface-2);border-radius:10px;padding:5px 4px;font-variant-numeric:tabular-nums;flex:none}
+.ev .d b{display:block;font-family:var(--display);font-size:17px;line-height:1.1}
+.ev .d small{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-2)}
+.ev .t{flex:1;min-width:0}
+.ev .t strong{display:block;font-size:14px;font-weight:600}
+.ev .t span{font-size:12.5px;color:var(--fg-2)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 12px;font-weight:600;font-size:13.5px;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.small{padding:5px 9px;font-size:12.5px}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.tabbar button:focus-visible,.yearpick button:focus-visible,.msg:focus-visible,.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.msg{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.msg.must{border-left:4px solid var(--must)}
+.msg.unread::after{content:"";position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.msg .mh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px;padding-right:16px}
+.msg .from{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c)}
+.msg .cat{font-size:11px;color:var(--fg-2)}
+.msg .cat.must{color:var(--must);font-weight:700}
+.msg time{font-size:11.5px;color:var(--fg-2);margin-left:auto;font-variant-numeric:tabular-nums}
+.msg h3{font-size:14.5px;font-weight:600}
+.msg .body{margin:8px 0 0;font-size:13.5px;color:var(--fg);white-space:pre-wrap}
+.msg .pin{font-size:11px;color:var(--fg-2)}
+.msg .ml{margin-top:8px;font-size:13px}
+.msglist{display:flex;flex-direction:column;gap:8px}
+.badge{position:absolute;top:4px;right:calc(50% - 22px);min-width:16px;height:16px;border-radius:8px;background:var(--must);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.note-line{font-size:12px;color:var(--fg-2)}
+.term{border-top:1px solid var(--line);padding:12px 0}
+.term:first-of-type{border-top:0;padding-top:0}
+.term summary,.moment summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:14px}
+.term summary::-webkit-details-marker,.moment summary::-webkit-details-marker{display:none}
+.term summary .pill{font-family:var(--body);font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px}
+.term .body{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.term .about{font-size:13.5px;color:var(--fg-2);margin:0}
+.year-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.year-head h2{font-size:18px}
+.year-head span{font-size:12.5px;color:var(--fg-2);flex:none}
+ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.plain li{display:flex;gap:8px;font-size:13.5px}
+ul.plain li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--accent));margin-top:7px;flex:none}
+.moment{border-top:1px solid var(--line);padding:10px 0}
+.moment:first-of-type{border-top:0;padding-top:0}
+.moment p{margin:8px 0 0;font-size:13.5px}
+.seg{display:flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;border-radius:8px;padding:7px;font-weight:600;font-size:13px;color:var(--fg-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.goallist .goal:first-child{border-top:0;padding-top:0}
+.goal input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--good);flex:none}
+.goal .t{flex:1;min-width:0}
+.goal .t strong{display:block;font-weight:600;font-size:14px}
+.goal.done .t strong{text-decoration:line-through;color:var(--fg-2)}
+.x{border:0;background:transparent;color:var(--fg-2);font-size:18px;line-height:1;padding:0 4px}
+form.add,.form{display:flex;flex-direction:column;gap:8px}
+form.add{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.form label{font-size:12px;font-weight:600;color:var(--fg-2)}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 11px}
+textarea{min-height:70px;resize:vertical}
+.note{padding:10px 0;border-top:1px solid var(--line)}
+.notelist .note:first-child{border-top:0;padding-top:0}
+.note .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fg-2);margin-bottom:3px}
+.note p{margin:0;white-space:pre-wrap;font-size:14px}
+.private{font-size:12px;color:var(--fg-2)}
+.tutor{display:flex;gap:12px;align-items:center}
+.tutor .av{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--display);font-weight:800;flex:none}
+.tutor strong{display:block}
+.tutor span{font-size:13px;color:var(--fg-2)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.5px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.summary{background:var(--surface-2);border-radius:10px;padding:12px;font-size:13.5px;white-space:pre-wrap;margin-top:10px;max-height:300px;overflow:auto}
+.help-item{padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.helplist .help-item:first-child{border-top:0;padding-top:0}
+.help-item b{display:block;font-family:var(--display);font-size:13.5px}
+.help-item .addr{user-select:all;color:var(--fg-2);font-size:12.5px}
+.rule{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.foot{font-size:12px;color:var(--fg-2);text-align:center;padding:4px 0 0}
+.empty{color:var(--fg-2);margin:0;font-size:13.5px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabbar nav{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabbar button{position:relative;border:0;background:transparent;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--fg-2)}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="page"]{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:380px){.brand small{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="mark">AF</div>
+      <h1 id="app-name">AF Compass<small id="app-sub">A guide to university life at Bayes</small></h1>
+    </div>
+    <div class="yearpick" role="group" aria-label="Year">
+      <button type="button" data-year="1" aria-pressed="true">Yr 1</button>
+      <button type="button" data-year="2" aria-pressed="false">Yr 2</button>
+      <button type="button" data-year="3" aria-pressed="false">Yr 3</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view" id="view-now"></section>
+    <section class="view" id="view-inbox" hidden></section>
+    <section class="view" id="view-journey" hidden></section>
+    <section class="view" id="view-me" hidden></section>
+    <section class="view" id="view-help" hidden></section>
+    <p class="foot" id="foot"></p>
+  </main>
+
+  <div class="tabbar"><nav>
+    <button type="button" data-view="now" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Now</button>
+    <button type="button" data-view="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Inbox<span class="badge" id="badge" hidden></span></button>
+    <button type="button" data-view="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4l4-6 4 6h4M4 5l8 8 8-8"/></svg>Journey</button>
+    <button type="button" data-view="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg>Me</button>
+    <button type="button" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Help</button>
+  </nav></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+/* ============================================================
+   AF Compass, web version. The words students read come from the
+   files in /data (or from the Google Sheet URLs in config.js).
+   The content below is the built-in fallback, used when a file is
+   missing or can't be reached. Edit the CSV files, not this.
+   ============================================================ */
+const CFG = Object.assign({
+  appName:"AF Compass", subtitle:"A guide to university life at Bayes",
+  messagesUrl:"data/messages.csv", contentUrl:"data/content.csv", eventsUrl:"data/events.csv",
+  feedbackUrl:"", officeEmails:{1:"accug1@citystgeorges.ac.uk",2:"accug2@citystgeorges.ac.uk",3:"accug3@citystgeorges.ac.uk"},
+  tutor:{name:"Your personal tutor", room:"Name, room and office hours appear here", email:"", hours:""},
+  terms:[
+    {key:"autumn",name:"Autumn term",start:"2026-09-28",end:"2026-12-11",weeks:11},
+    {key:"spring",name:"Spring term",start:"2027-01-25",end:"2027-04-09",weeks:11},
+    {key:"summer",name:"Exams and summer",start:"2027-04-26",end:"2027-09-24",weeks:22}
+  ],
+  demoDate:""
+}, window.AFC_CONFIG||{});
+
+const STRANDS = {
+  academic:{label:"How to study here",short:"Study",color:"var(--academic)"},
+  employ:{label:"Building your career",short:"Career",color:"var(--employ)"},
+  personal:{label:"Growing as a person",short:"Growth",color:"var(--personal)"},
+  social:{label:"Finding your people",short:"People",color:"var(--social)"}
+};
+const SENDERS = {
+  office:{label:"Course Office",color:"var(--accent)"},
+  director:{label:"Course Director",color:"var(--accent)"},
+  tutor:{label:"Personal tutors",color:"var(--personal)"},
+  careers:{label:"Careers team",color:"var(--employ)"},
+  students:{label:"Students",color:"var(--social)"},
+  industry:{label:"Industry partner",color:"var(--academic)"}
+};
+const CATS = {deadline:"Deadline",opportunity:"Opportunity",event:"Event",wellbeing:"Looking after yourself",admin:"How things work",tip:"Student tip"};
+const TERMS = CFG.terms;
+
+/* Built-in fallback content (overridden by data/content.csv and data/events.csv) */
+const YEARS = {
+ 1:{title:"Year 1: find your feet", summary:"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.",
+  terms:{
+   autumn:{about:"The first term is about habits and people. Year 1 is where you learn how everything works, and the habits you build now are what your Year 2 marks will be made of.",
+    focus:{academic:"Learn how assessment works here and go to every tutorial. Do the tutorial questions before the tutorial, not after. Finish the Pre-sessional Maths exercises on Moodle in the first few weeks.",
+     employ:"Explore, don't apply. Register on CareersHub, go to two workshops, look at what spring weeks and insight days exist. Your degree carries ACA exemptions; you don't need to decide on accountancy now, but know the door is there.",
+     personal:"Build a weekly routine with sleep, money and travel time in it. If you're commuting, plan where the gaps in your day go.",
+     social:"Join one society and one professional network. Say hello to the person next to you in the first tutorial; everyone is as new as you."},
+    events:[]},
+   spring:{about:"Term 2 is where feedback turns into better work. You have marks and comments from term 1; use them.",
+    focus:{academic:"Act on term 1 feedback: read every comment and write down one thing to change. Start revision in week 6, not week 11.",
+     employ:"Apply for one spring insight programme or insight day and book a slot with a careers consultant. One application done properly beats five done quickly.",
+     personal:"Review how term 1 went and what you'd change. If money is tight, Student Funding exists for exactly this.",
+     social:"Take a small role in a society or a project. Being responsible for something is how acquaintances become friends."},
+    events:[]},
+   summer:{about:"Exams, then the long break. The summer is where CVs get built and where people rest; do both.",
+    focus:{academic:"Revise with past papers and the tutorial questions. Before September, look at the Stage 2 Moodle page so Year 2 doesn't arrive as a surprise.",
+     employ:"Get one piece of real experience: a job, volunteering, an insight programme or a summer school. Write a two line note about each week while you remember it.",
+     personal:"Rest properly. Write a short summer update for yourself before Year 2 starts: what you did, what you want from next year.",
+     social:"Keep one or two university friendships going over the break."},
+    events:[]}
+  }},
+ 2:{title:"Year 2: build and apply", summary:"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.",
+  terms:{
+   autumn:{about:"Year 2 marks count towards your degree, and the placement season opens in the same month. Plan the term before it plans you.",
+    focus:{academic:"Year 2 marks count. Get the core modules right first; electives come after. Use office hours; module leaders expect you to.",
+     employ:"Placement and summer internship applications open now and deadlines cluster in October and November. Two applications a week, done well, beats ten in a weekend.",
+     personal:"Decide early about paid work: how many hours, and which days are protected for study. Be realistic about commuting and sleep.",
+     social:"Mentor a Year 1 group if you can. Explaining things to someone a year behind you is the fastest way to understand them yourself."},
+    events:[]},
+   spring:{about:"Choices term: Year 3 electives, project route, maybe a placement year. Decide with your own direction in mind.",
+    focus:{academic:"Choose Year 3 electives with your own direction in mind, not your friends' choices. Ask the module leaders what the assessment looks like.",
+     employ:"Summer internship deadlines and interviews. Practise with the careers team before the real thing; mock interviews are free.",
+     personal:"If a placement year is on the table, work through the money side now: rent, travel, what changes.",
+     social:"Start building your network: the alumni LinkedIn group, one alumni event, one conversation a month with someone doing a job you're curious about."},
+    events:[]},
+   summer:{about:"Internship, placement or work, and the Project Handbook before September.",
+    focus:{academic:"Think about the Final Year Project versus an Applied Research Project. Read the Project Handbook before September.",
+     employ:"Internship or placement if you have one; if not, a job or volunteering still counts. Keep your evidence notes weekly.",
+     personal:"Plan Year 3 as a job search year as well as a study year. The two collide in October unless you plan for it.",
+     social:"Stay in touch with the people you meet over the summer. They are your first professional network."},
+    events:[]}
+  }},
+ 3:{title:"Year 3: finish well and launch", summary:"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.",
+  terms:{
+   autumn:{about:"Graduate applications open in September and the project route is chosen this term, before the projects themselves start in January. Decide early which days are for applications and keep the rest for the degree.",
+    focus:{academic:"Read the Project Handbook now. Projects are allocated at the start of Term 2 and the plan is due by the end of week 3, so the autumn is for choosing between the Applied Research Project and the Final Year Project and getting the reading done. Stage 3 is 150 credits, so the load is real.",
+     employ:"Graduate scheme deadlines are now. Apply in September and October, not after Christmas. The Industry Projects launch in December: a project with a real partner won't get you a job by itself, but it gives you something real to talk about in interviews.",
+     personal:"Pace yourself. Two applications a week, done properly. Rejections are normal and say little about you.",
+     social:"Keep the cohort together: study groups, project teams, society roles. Final year goes quickly."},
+    events:[]},
+   spring:{about:"Project term. Allocation in week 1, the plan by the end of week 3, preliminary findings in the last week of term. Protect the weeks after Easter for the write-up and the exams.",
+    focus:{academic:"Your project runs on a tight clock: first meeting in week 2, plan in by the end of week 3, feedback within two weeks, reading week for the literature review and the methodology. Go to every supervisor meeting; attendance and engagement count.",
+     employ:"Second round deadlines, smaller firms, further study, roles outside finance. The first offer doesn't have to be the dream job.",
+     personal:"Think about what you want the first year after graduation to feel like, not just what it's called.",
+     social:"Make time for the people you'll miss. Join the alumni group now; it's where the events and stories keep going."},
+    events:[]},
+   summer:{about:"Final exams, then graduation.",
+    focus:{academic:"Final exams. Then it's done.",
+     employ:"A job to start, or a plan for the summer search. Keep your evidence bank; every interview to come will use it.",
+     personal:"Reflect on three years. Keep what worked.",
+     social:"Graduation. Stay in the alumni group and come back to speak to Year 1 one day."},
+    events:[]}
+  }}
+};
+
+const MOMENTS = [
+ {t:"The first fortnight",p:"Everyone feels behind and nobody says so. Go to everything, even the things that look optional. Find one person in each class you can ask \"what did we have to do?\". Nothing is decided in the first fortnight."},
+ {t:"After a bad mark",p:"A disappointing mark is information, not a verdict. Read the feedback twice, write down one thing you'll change, and go to the module leader's office hours with a specific question. Then move on."},
+ {t:"When you fall behind",p:"Missed a week? Watch the recordings and do the tutorial questions. Missed two weeks? Tell your personal tutor and the Course Office now; it's easier to fix early and nobody is looking to blame you. Three weeks without a word and the degree starts to assume you've left, so say something."},
+ {t:"Choosing options",p:"Choose electives for where you want to go, not for who else is taking them. Ask module leaders what the assessment looks like. Study abroad and placement years need a decision in Year 2."},
+ {t:"The summer",p:"The gap between years is where CVs get built. Any real experience counts: a job, volunteering, an insight week, a summer school. Rest too; September comes fast."},
+ {t:"Final year",p:"Applications and projects collide in October. Decide in September which two days a week are for applications and keep the rest for the degree."},
+ {t:"Leaving",p:"Three years ends suddenly. Join the alumni group, keep your evidence notes, and come back for the launch events. The people who graduated before you are the first network you have."}
+];
+
+const HELP = [
+ {b:"Course Office",addr:true,p:"Timetable, module registration, attendance, extenuating circumstances, anything administrative."},
+ {b:"Course Director",p:"Teaching quality, assessment, degree content, and learning support plans (new ones or changes)."},
+ {b:"Your personal tutor",p:"The first person to talk to about anything academic or personal. No appointment needed when something is wrong."},
+ {b:"Module leaders",p:"Office hours and the Moodle forum for anything about a specific module, including catching up on missed tutorials."},
+ {b:"Careers team and CareersHub",p:"CVs, applications, interviews, and a consultant you can book a slot with."},
+ {b:"Academic Skills (Student Hub)",p:"Writing, revision, using feedback, English for academic purposes."},
+ {b:"Student Health and Wellbeing",p:"Counselling, a GP, and someone to talk to when things are heavy."},
+ {b:"Student Funding",p:"Money worries, hardship funds, budgeting."},
+ {b:"Accommodation team",p:"Housing problems, contracts, moving."},
+ {b:"Visa and immigration advice",p:"For anyone studying on a visa, especially before changing anything about your studies."},
+ {b:"Class reps and the SSLC",p:"Your reps meet the Course Director and Course Office every term. Tell them what's working and what isn't."}
+];
+
+const MEETING_PROMPTS = {
+ 1:["How you're settling in or returning: accommodation, commuting, routine","Modules so far: anything you're finding hard","Paid work: are you planning it, and how many hours","Careers: which events or applications are on your list this term","One society or activity you've joined, or want to"],
+ 2:["Progress on coursework and what the feedback said","Events you've been to, and what you took from them","Careers: CareersHub registration, consultant appointment, applications","Revision techniques and exam preparation","Anything else you want to raise"],
+ 3:["Term 1 coursework and exam results: what went well, what to change","What you took from term 1 events","Careers consultant meeting booked or done","Plans for events and applications this term","Elective choices or project decisions, where relevant"],
+ 4:["Academic, personal and professional progress so far","Summer plan: placements, internships, work, volunteering","What you've looked at on CareersHub and the next stage Moodle page","Revision plan for the exams","Anything else you want to raise"]
+};
+
+/* ============================================================ STATE ============================================================ */
+const store = {
+  get(k,fb){try{const v=localStorage.getItem("afc:"+k);return v===null?fb:JSON.parse(v)}catch(e){return fb}},
+  set(k,v){try{localStorage.setItem("afc:"+k,JSON.stringify(v))}catch(e){}}
+};
+let year = store.get("year",null);          // null until the student picks a year
+let goals = store.get("goals",[]);
+let notes = store.get("notes",[]);
+let readIds = new Set(store.get("read",[]));
+let checks = store.get("checks",{});
+let suggestions = store.get("suggestions",[]);
+let meTab = store.get("meTab","goals");
+let noteFilter="All", inboxFilter="all", openMsgs=new Set(), sugType="A tip for other students";
+const today = CFG.demoDate ? new Date(CFG.demoDate+"T12:00:00") : new Date(); today.setHours(0,0,0,0);
+let messages = [];             // loaded from CSV; empty means "nothing posted yet"
+let dataState = {messages:"loading", content:"loading", events:"loading"};
+
+/* ============================================================ HELPERS ============================================================ */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const d = s=>{const [y,m,dd]=String(s).split("-").map(Number);return new Date(y,m-1,dd)};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const iso = dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+const fmt = s=>{const dt=d(s);return isNaN(dt)?esc(s):`${dt.getDate()} ${MON[dt.getMonth()]}`};
+const curYear = ()=>year||1;
+function where(){
+  for(const t of TERMS){const s=d(t.start),e=d(t.end);
+    if(today>=s&&today<=e){const wk=Math.floor((today-s)/864e5/7)+1;return {term:t,week:wk,pct:Math.min(1,(today-s)/(e-s))}}}
+  const next=TERMS.find(t=>d(t.start)>today);
+  return next?{term:next,week:0,pct:0,before:true}:{term:TERMS[TERMS.length-1],week:TERMS[TERMS.length-1].weeks,pct:1,after:true};
+}
+function allEvents(y){return Object.values(YEARS[y].terms).flatMap(t=>t.events).sort((a,b)=>a.date<b.date?-1:1)}
+function nextMeeting(y){return allEvents(y).find(e=>e.meeting&&d(e.date)>=new Date(today-6*864e5))||allEvents(y).filter(e=>e.meeting).pop()}
+function evHTML(e){const c=STRANDS[e.strand]||STRANDS.academic;const dt=d(e.date);
+  return `<div class="ev" style="--c:${c.color}"><div class="d"><b>${dt.getDate()}</b><small>${MON[dt.getMonth()]}</small></div><div class="t"><strong>${esc(e.title)}</strong>${e.sub?`<span>${esc(e.sub)}</span><br>`:""}<span class="tag">${c.short}</span></div></div>`}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200)}
+function copyText(el,label){const txt=el.textContent;
+  const fallback=()=>{try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}toast("Selected. Press copy on your device.")};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast(label||"Copied"),fallback)}else fallback()}
+
+/* messages */
+function messagesFor(y){
+  return messages.filter(m=>!m.audience||m.audience==="all"||String(m.audience)===String(y))
+    .filter(m=>!m.date||d(m.date)<=today)
+    .slice().sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.date>a.date?1:b.date<a.date?-1:0));
+}
+function unreadFor(y){return messagesFor(y).filter(m=>!readIds.has(m.id))}
+function markRead(id){if(!readIds.has(id)){readIds.add(id);store.set("read",[...readIds]);updateBadge()}}
+function updateBadge(){const n=unreadFor(curYear()).length;const b=$("#badge");b.hidden=!n;b.textContent=n>99?"99+":n}
+function msgHTML(m,compact){const s=SENDERS[m.from]||SENDERS.office;const open=openMsgs.has(m.id);const unread=!readIds.has(m.id);
+  return `<button type="button" class="msg${m.priority==="must"?" must":""}${unread?" unread":""}" data-msg="${esc(m.id)}" aria-expanded="${open}" style="--c:${s.color}">
+   <div class="mh"><span class="from">${esc(s.label)}</span><span class="cat${m.priority==="must"?" must":""}">${m.priority==="must"?"Must read":esc(CATS[m.category]||m.category||"")}</span>${m.pinned?'<span class="pin">Pinned</span>':""}<time>${fmt(m.date)}</time></div>
+   <h3>${esc(m.title)}</h3>
+   ${open&&!compact?`<p class="body">${esc(m.body)}</p>${m.link?`<div class="ml"><a href="${esc(m.link)}" target="_blank" rel="noopener">Open link</a></div>`:""}`:""}
+  </button>`}
+function studentTip(y){const tips=messagesFor(y).filter(m=>m.from==="students");if(!tips.length)return null;const i=Math.floor(today/864e5)%tips.length;return tips[i]}
+
+/* ============================================================ DATA LOADING (CSV files or Google Sheets) ============================================================ */
+function parseCSV(text){const rows=[];let row=[],field="",inQ=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(inQ){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else inQ=false}else field+=c}
+    else{if(c==='"')inQ=true;else if(c===","){row.push(field);field=""}else if(c==="\n"){row.push(field);rows.push(row);row=[];field=""}else if(c==="\r"){}else field+=c}}
+  if(field.length||row.length){row.push(field);rows.push(row)}return rows}
+function csvObjects(text){const rows=parseCSV(text.replace(/^﻿/,"")).filter(r=>r.some(x=>String(x).trim()!==""));if(rows.length<2)return[];
+  const head=rows[0].map(h=>h.trim().toLowerCase());return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||"").trim());return o})}
+const norm = s=>String(s||"").trim().toLowerCase();
+const FROM_MAP={office:"office","course office":"office",director:"director","course director":"director",tutor:"tutor","personal tutor":"tutor","personal tutors":"tutor",careers:"careers","careers team":"careers",students:"students",student:"students",industry:"industry","industry partner":"industry"};
+const TYPE_MAP={deadline:"deadline",deadlines:"deadline",opportunity:"opportunity",opportunities:"opportunity",event:"event",events:"event",wellbeing:"wellbeing","looking after yourself":"wellbeing",admin:"admin","how things work":"admin",tip:"tip","student tip":"tip"};
+const STRAND_MAP={study:"academic",academic:"academic","how to study here":"academic",career:"employ",employ:"employ",employability:"employ","building your career":"employ",growth:"personal",personal:"personal","growing as a person":"personal",people:"social",social:"social","finding your people":"social"};
+const TERM_MAP={autumn:"autumn","autumn term":"autumn",term1:"autumn","term 1":"autumn",spring:"spring","spring term":"spring",term2:"spring","term 2":"spring",summer:"summer","exams and summer":"summer",term3:"summer","term 3":"summer"};
+const yes = v=>/^(y|yes|true|1|pinned)$/i.test(String(v||"").trim());
+function toISODate(v){v=String(v||"").trim();if(!v)return "";if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;
+  let m=v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);if(m){let y=m[3].length===2?"20"+m[3]:m[3];return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}
+  const dt=new Date(v);return isNaN(dt)?"":iso(dt)}
+async function fetchText(url){const u=url+(url.includes("?")?"&":"?")+"v="+Date.now();const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.text()}
+async function loadMessages(){
+  try{const rows=csvObjects(await fetchText(CFG.messagesUrl));
+    messages=rows.filter(r=>r.title).map((r,i)=>({id:r.id||("m"+(i+1)+"-"+(r.date||"")),date:toISODate(r.date)||iso(today),from:FROM_MAP[norm(r.from)]||"office",category:TYPE_MAP[norm(r.type)]||"admin",
+      priority:/^(must|must read|high|urgent)$/i.test(norm(r.priority))?"must":"info",audience:norm(r.year)==="all"||!r.year?"all":String(parseInt(r.year,10)||"all"),pinned:yes(r.pinned),title:r.title,body:r.body||"",link:r.link||""}));
+    dataState.messages="ok"}catch(e){dataState.messages="error"}
+}
+async function loadContent(){
+  try{const rows=csvObjects(await fetchText(CFG.contentUrl));let n=0;
+    rows.forEach(r=>{const y=parseInt(r.year,10),t=TERM_MAP[norm(r.term)];if(!YEARS[y]||!t)return;const tc=YEARS[y].terms[t];n++;
+      if(r.about)tc.about=r.about;if(r.study)tc.focus.academic=r.study;if(r.career)tc.focus.employ=r.career;if(r.growth)tc.focus.personal=r.growth;if(r.people)tc.focus.social=r.people;
+      if(r.yeartitle)YEARS[y].title=r.yeartitle;if(r.yearsummary)YEARS[y].summary=r.yearsummary});
+    dataState.content=n?"ok":"empty"}catch(e){dataState.content="error"}
+}
+async function loadEvents(){
+  try{const rows=csvObjects(await fetchText(CFG.eventsUrl));if(rows.length){[1,2,3].forEach(y=>Object.values(YEARS[y].terms).forEach(t=>t.events=[]))}
+    let n=0;rows.forEach(r=>{const y=parseInt(r.year,10),t=TERM_MAP[norm(r.term)],date=toISODate(r.date);if(!YEARS[y]||!t||!date||!r.title)return;n++;
+      YEARS[y].terms[t].events.push({date,title:r.title,sub:r.detail||"",strand:STRAND_MAP[norm(r.strand)]||"academic",meeting:parseInt(r.meeting,10)||undefined})});
+    [1,2,3].forEach(y=>Object.values(YEARS[y].terms).forEach(t=>t.events.sort((a,b)=>a.date<b.date?-1:1)));
+    dataState.events=n?"ok":"empty"}catch(e){dataState.events="error"}
+}
+async function loadAll(){await Promise.all([loadMessages(),loadContent(),loadEvents()]);rerender()}
+
+/* ============================================================ VIEWS ============================================================ */
+function yearPickCard(){return `<div class="card hero"><div class="eyebrow">Welcome</div><h2>Which year are you in?</h2><p>This sets what you see. You can change it at the top of the screen any time.</p>
+  <div class="row" style="margin-top:12px">${[1,2,3].map(y=>`<button type="button" class="btn" data-setyear="${y}">Year ${y}</button>`).join("")}</div></div>`}
+function renderNow(){
+  const y=curYear(),w=where(),Y=YEARS[y],tc=Y.terms[w.term.key];
+  const upcoming=allEvents(y).filter(e=>d(e.date)>=today).slice(0,4);
+  const open=goals.filter(g=>!g.done);
+  const nm=nextMeeting(y);
+  const unread=unreadFor(y);const top=unread.slice().sort((a,b)=>(b.priority==="must")-(a.priority==="must")).slice(0,3);
+  const tip=studentTip(y);
+  const pos=w.before?`${w.term.name} starts ${fmt(w.term.start)}`:w.after?"Year complete":`${w.term.name}, week ${w.week} of ${w.term.weeks}`;
+  const inboxNote=dataState.messages==="loading"?"Checking for new messages.":dataState.messages==="error"?"Messages can't be reached right now. Check your connection.":"";
+  $("#view-now").innerHTML=`
+   ${year?"":yearPickCard()}
+   <div class="card hero"><div class="eyebrow">Year ${y} of 3 · ${pos}</div><h2>${esc(Y.title)}</h2><p>${esc(tc.about)}</p><div class="progress"><i style="width:${Math.round(w.pct*100)}%"></i></div></div>
+   <div class="card"><div class="eyebrow">This week in 60 seconds</div><h2>${unread.length?`${unread.length} thing${unread.length>1?"s":""} you haven't seen`:"You're up to date"}</h2>
+    ${top.length?`<div class="msglist">${top.map(m=>msgHTML(m,true)).join("")}</div>`:`<p class="empty">${inboxNote||"Nothing new from the course team, your tutors or careers."}</p>`}
+    <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="inbox">Open inbox</button></div></div>
+   <div class="card"><div class="eyebrow">Focus this term</div><h2>Where to put your effort</h2>
+    <div class="strands">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div></div>
+   <div class="card"><div class="eyebrow">Coming up</div><h2>Next on your list</h2><div class="evlist">${upcoming.length?upcoming.map(evHTML).join(""):'<p class="empty">Nothing scheduled yet. Open Journey to see the whole year.</p>'}</div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="journey">See the full year</button></div></div>
+   <div class="card"><div class="eyebrow">Your goals</div><h2>${open.length?`${open.length} open goal${open.length>1?"s":""}`:goals.length?"All goals done":"No goals yet"}</h2>
+    <div class="goallist">${open.slice(0,3).map(g=>`<div class="goal"><input type="checkbox" id="now-${g.id}" data-goal="${g.id}" aria-label="Mark done"><div class="t"><strong>${esc(g.text)}</strong><span class="tag" style="--c:${STRANDS[g.strand].color}">${STRANDS[g.strand].short}</span></div></div>`).join("")}</div>
+    ${goals.length?"":'<p class="empty">Three goals a term are plenty: one for study, one for your career, one for people.</p>'}
+    <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="me">Goals and notes</button></div></div>
+   ${tip?`<div class="card"><div class="eyebrow">From a student, for students</div><h2>${esc(tip.title)}</h2><p style="margin:0;font-size:13.5px">${esc(tip.body)}</p></div>`:""}
+   ${nm?`<div class="card"><div class="eyebrow">Personal tutor</div><h2>Group meeting in the week of ${fmt(nm.date)}</h2><p class="lead">Five minutes of preparation makes it a better conversation. Tick off the prompts and share a one page summary with your tutor.</p><button type="button" class="btn primary small" data-go="help">Prepare for the meeting</button></div>`:""}
+   <div class="card"><div class="eyebrow">Have your say</div><h2>This is being built with students</h2><p class="lead">Suggest a tip, an event, a message, or tell us what's wrong with it. Student suggestions become content with your year on it.</p><button type="button" class="btn small" data-go="help" data-anchor="say">Suggest something</button></div>`;
+}
+function renderInbox(){
+  const y=curYear();const all=messagesFor(y);
+  const filters=[["all","All"],["must","Must read"],["deadline","Deadlines"],["opportunity","Opportunities"],["event","Events"],["wellbeing","Looking after yourself"],["tip","From students"],["admin","How things work"]];
+  const list=all.filter(m=>inboxFilter==="all"||(inboxFilter==="must"?m.priority==="must":m.category===inboxFilter));
+  const note=dataState.messages==="loading"?"Checking for new messages.":dataState.messages==="error"?"Messages can't be reached right now. Check your connection and pull to refresh.":"Posted by the Course Office, the Course Director, personal tutors and Careers. Student tips are approved by the course team.";
+  $("#view-inbox").innerHTML=`
+   <div class="card"><h2>Inbox</h2>
+    <p class="lead">One place for what the Course Office, the Course Director, your tutors, Careers and other students want you to know. Sorted by what matters, not by who shouted last.</p>
+    <div class="chips" role="group" aria-label="Filter">${filters.map(([k,l])=>`<button type="button" data-ifilter="${k}" aria-pressed="${inboxFilter===k}">${l}</button>`).join("")}</div>
+    <p class="note-line" style="margin:10px 0 0">${esc(note)}</p></div>
+   <div class="msglist">${list.length?list.map(m=>msgHTML(m)).join(""):'<div class="card"><p class="empty">Nothing in this view for Year '+y+'.</p></div>'}</div>`;
+}
+function renderJourney(){
+  const y=curYear(),w=where();
+  $("#view-journey").innerHTML=`
+   <div class="card"><div class="eyebrow">The moments everyone hits</div><h2>Nobody tells you how to do university. This does.</h2>
+    ${MOMENTS.map(m=>`<details class="moment"><summary>${esc(m.t)}<span class="note-line">open</span></summary><p>${esc(m.p)}</p></details>`).join("")}</div>
+   ${[1,2,3].map(yy=>{const Y=YEARS[yy];const isCur=yy===y;
+   return `<div class="card"><div class="year-head"><h2>${esc(Y.title)}</h2><span>${isCur?"You are here":yy<y?"Done":"Ahead"}</span></div><p class="lead" style="margin-top:6px">${esc(Y.summary)}</p>
+   ${TERMS.map(t=>{const tc=Y.terms[t.key];if(!tc)return "";const cur=isCur&&w.term.key===t.key;
+     return `<details class="term" ${cur?"open":""}><summary>${t.name}${cur?`<span class="pill">Now, week ${w.week}</span>`:""}</summary><div class="body"><p class="about">${esc(tc.about)}</p>
+      ${Object.entries(tc.focus).map(([k,v])=>`<ul class="plain" style="--c:${STRANDS[k].color}"><li><span><b style="color:${STRANDS[k].color}">${STRANDS[k].label}.</b> ${esc(v)}</span></li></ul>`).join("")}
+      <div class="evlist">${tc.events.length?tc.events.map(evHTML).join(""):'<p class="empty">Dates for this term will appear here.</p>'}</div></div></details>`}).join("")}</div>`}).join("")}`;
+}
+function renderMe(){
+  const byStrand=k=>goals.filter(g=>g.strand===k);
+  const types=["All","Note","Feedback","Evidence"];
+  const list=notes.filter(n=>noteFilter==="All"||n.type===noteFilter).sort((a,b)=>a.ts<b.ts?1:-1);
+  $("#view-me").innerHTML=`
+   <div class="seg" role="tablist"><button type="button" data-metab="goals" aria-pressed="${meTab==="goals"}">Goals</button><button type="button" data-metab="notes" aria-pressed="${meTab==="notes"}">Notes</button></div>
+   ${meTab==="goals"?`
+   <div class="card"><div class="eyebrow">This term</div><h2>Three goals are plenty</h2><p class="lead">One per strand works well. Tick them off, and look at them again before you see your tutor. Goals stay on this phone; nobody else sees them.</p>
+    <div class="goallist">${goals.length?goals.map(g=>`<div class="goal${g.done?" done":""}"><input type="checkbox" id="g-${g.id}" data-goal="${g.id}" ${g.done?"checked":""} aria-label="Mark done"><div class="t"><strong>${esc(g.text)}</strong><span class="tag" style="--c:${STRANDS[g.strand].color}">${STRANDS[g.strand].short}</span></div><button type="button" class="x" data-del-goal="${g.id}" aria-label="Remove goal">×</button></div>`).join(""):'<p class="empty">No goals yet. Add one below.</p>'}</div>
+    <form class="add" id="goal-form"><label class="eyebrow" for="goal-text">New goal</label><input type="text" id="goal-text" placeholder="e.g. Meet a careers consultant before week 8" required>
+     <select id="goal-strand" aria-label="Strand">${Object.entries(STRANDS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}</select>
+     <button type="submit" class="btn primary">Add goal</button></form></div>
+   <div class="card"><div class="eyebrow">Balance</div><h2>Where your goals sit</h2><p class="lead">If every goal is about your career and none about people, that's worth noticing.</p><div class="strands">${Object.entries(STRANDS).map(([k,v])=>`<div class="strand" style="--c:${v.color}"><b>${v.label}</b><span>${byStrand(k).length} goal${byStrand(k).length===1?"":"s"}, ${byStrand(k).filter(g=>g.done).length} done</span></div>`).join("")}</div></div>`
+   :`
+   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Notebook</h2><span class="private">Private to you</span></div>
+    <p class="lead">Feedback notes build your study habits. Evidence notes become your interview answers. Plain notes are for everything else.</p>
+    <div class="chips" role="group" aria-label="Filter">${types.map(t=>`<button type="button" data-filter="${t}" aria-pressed="${noteFilter===t}">${t}</button>`).join("")}</div>
+    <div class="notelist" style="margin-top:12px">${list.length?list.map(n=>{const dt=new Date(n.ts);return `<div class="note"><div class="meta"><span><span class="tag" style="--c:${n.type==="Feedback"?"var(--academic)":n.type==="Evidence"?"var(--employ)":"var(--personal)"}">${n.type}</span> &nbsp;${dt.getDate()} ${MON[dt.getMonth()]} ${dt.getFullYear()}</span><button type="button" class="x" data-del-note="${n.id}" aria-label="Delete note">×</button></div><p>${esc(n.text)}</p></div>`}).join(""):'<p class="empty">Nothing here yet. Try a Feedback note after your next piece of marked work.</p>'}</div>
+    <form class="add" id="note-form"><label class="eyebrow" for="note-text">New entry</label><textarea id="note-text" placeholder="What happened, what you learned, what you'll do next" required></textarea>
+     <select id="note-type" aria-label="Type"><option>Note</option><option>Feedback</option><option>Evidence</option></select><button type="submit" class="btn primary">Save entry</button></form></div>`}`;
+}
+function buildSummary(nm){
+  const open=goals.filter(g=>!g.done),done=goals.filter(g=>g.done);
+  const ev=notes.filter(n=>n.type==="Evidence").slice(0,2);
+  const want=notes.find(n=>n.type==="Note");
+  return `Before our meeting (${nm?"week of "+fmt(nm.date):"next meeting"}), Year ${curYear()}
+
+My goals this term
+${done.map(g=>"  Done: "+g.text).concat(open.map(g=>"  Working on: "+g.text)).join("\n")||"  None set yet"}
+
+Things I've done recently
+${ev.map(n=>"  "+n.text).join("\n")||"  Nothing recorded yet"}
+
+What I'd like to talk about
+${want?"  "+want.text:"  (add a Note in the notebook to fill this in)"}`;
+}
+function renderHelp(){
+  const y=curYear();const nm=nextMeeting(y);const prompts=nm?(MEETING_PROMPTS[nm.meeting]||[]):[];
+  const key=`y${y}m${nm?nm.meeting:0}`;const cs=checks[key]||{};
+  const fb=CFG.feedbackUrl;const T=CFG.tutor||{};
+  const types=["A tip for other students","An event to add","A message the course team should send","Something wrong or missing","Feedback on the app"];
+  $("#view-help").innerHTML=`
+   <div class="card"><div class="eyebrow">Who can help</div><h2>You're not meant to work it all out alone</h2>
+    <div class="helplist">${HELP.map(h=>`<div class="help-item"><b>${esc(h.b)}</b>${h.addr&&CFG.officeEmails[y]?`<span class="addr">${esc(CFG.officeEmails[y])}</span><br>`:""}${esc(h.p)}</div>`).join("")}</div>
+    <div class="rule"><b>The one rule:</b> when you email, copy in both the Course Office and the Course Director, never just one, so nothing gets lost.</div></div>
+   <div class="card"><div class="tutor"><div class="av">PT</div><div><strong>${esc(T.name||"Your personal tutor")}</strong>${T.room?`<span>${esc(T.room)}</span><br>`:""}${T.hours?`<span>${esc(T.hours)}</span>`:""}</div></div>
+    ${T.email?`<p style="margin:12px 0 0;font-size:13.5px;color:var(--fg-2)">Email: <span id="tutor-email" style="color:var(--fg);user-select:all">${esc(T.email)}</span> <button type="button" class="btn small" data-copy="tutor-email">Copy</button></p>`:`<p class="lead" style="margin:12px 0 0">Your tutor's name and contact details are on Moodle and in your welcome email. Keep them in your phone.</p>`}</div>
+   ${nm?`<div class="card"><div class="eyebrow">Group meeting · week of ${fmt(nm.date)}</div><h2>Prepare in five minutes</h2>
+    ${prompts.map((p,i)=>`<label class="check"><input type="checkbox" id="chk-${key}-${i}" data-check="${key}|${i}" ${cs[i]?"checked":""}><span>${esc(p)}</span></label>`).join("")}</div>`:""}
+   <div class="card"><div class="eyebrow">Share with your tutor</div><h2>One page, from what you already wrote</h2><p class="lead">Built from your goals and evidence notes. Your private notes stay private unless you add them here.</p>
+    <div class="summary" id="summary-text">${esc(buildSummary(nm))}</div>
+    <div class="row" style="margin-top:10px"><button type="button" class="btn primary" data-copy="summary-text" data-label="Copied. Paste it into an email or Teams message.">Copy summary</button><button type="button" class="btn" data-go="me">Edit goals</button></div></div>
+   <div class="card" id="say"><div class="eyebrow">Have your say</div><h2>Help write the next version</h2><p class="lead">Student suggestions become content, with your year on it and no name unless you want one. Tips from students sit in the inbox next to the official messages.</p>
+    <div class="chips" role="group" aria-label="Type">${types.map(t=>`<button type="button" data-sugtype="${esc(t)}" aria-pressed="${sugType===t}">${esc(t)}</button>`).join("")}</div>
+    <form class="form" id="sug-form" style="margin-top:10px"><label for="sug-text">What would you tell us?</label><textarea id="sug-text" placeholder="Be specific. The best tips sound like a person, not a leaflet." required></textarea>
+     <div class="row"><button type="submit" class="btn primary">Save and copy</button>${fb?`<a class="btn" href="${esc(fb)}" target="_blank" rel="noopener">Open the feedback form</a>`:""}</div>
+     <span class="note-line">${fb?"Your text is copied: paste it into the form.":"Your text is copied so you can paste it into an email to the course team."}</span></form>
+    ${suggestions.length?`<div class="notelist" style="margin-top:12px">${suggestions.slice().reverse().map(s=>`<div class="note"><div class="meta"><span>${esc(s.type)} · ${fmt(s.date)}</span><button type="button" class="x" data-del-sug="${s.id}" aria-label="Delete">×</button></div><p>${esc(s.text)}</p></div>`).join("")}</div>`:""}</div>
+   <div class="card"><div class="eyebrow">About</div><p style="margin:0 0 8px;font-size:13px;color:var(--fg-2)">${esc(CFG.appName)} is a guide to university life on the BSc Accounting and Finance degree at Bayes. Messages are posted by the course team. Nothing you type here leaves your phone.</p>
+    <p style="margin:0;font-size:13px;color:var(--fg-2)"><b>Add it to your home screen:</b> on iPhone, tap Share then "Add to Home Screen"; on Android, open the browser menu and choose "Add to Home screen" or "Install app".</p></div>`;
+}
+
+/* ============================================================ WIRING ============================================================ */
+const RENDER={now:renderNow,inbox:renderInbox,journey:renderJourney,me:renderMe,help:renderHelp};
+let current="now", pendingRender=false;
+function isTyping(){const a=document.activeElement;return !!(a&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&a.type==="text")))}
+function show(v,anchor){if(!RENDER[v])v="now";current=v;
+  document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="view-"+v);
+  document.querySelectorAll(".tabbar button").forEach(b=>b.dataset.view===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  RENDER[v]();updateBadge();pendingRender=false;
+  if(anchor){const el=document.getElementById(anchor);if(el){el.scrollIntoView({block:"start"});return}}
+  window.scrollTo({top:0});
+  if(location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){}}}
+function rerender(){updateBadge();if(isTyping()){pendingRender=true;return}RENDER[current]()}
+function setYearUI(){document.querySelectorAll(".yearpick button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.year===curYear())))}
+
+document.addEventListener("click",e=>{
+  const go=e.target.closest("[data-go]");if(go){show(go.dataset.go,go.dataset.anchor);return}
+  const tab=e.target.closest(".tabbar button");if(tab){show(tab.dataset.view);return}
+  const sy=e.target.closest("[data-setyear]");if(sy){year=+sy.dataset.setyear;store.set("year",year);setYearUI();renderNow();updateBadge();toast("Set to Year "+year);return}
+  const yb=e.target.closest(".yearpick button");if(yb){year=+yb.dataset.year;store.set("year",year);setYearUI();RENDER[current]();updateBadge();return}
+  const mt=e.target.closest("[data-metab]");if(mt){meTab=mt.dataset.metab;store.set("meTab",meTab);renderMe();return}
+  const msg=e.target.closest("[data-msg]");if(msg){const id=msg.dataset.msg;if(current==="now"){markRead(id);openMsgs.add(id);show("inbox");return}
+    if(openMsgs.has(id))openMsgs.delete(id);else openMsgs.add(id);markRead(id);renderInbox();return}
+  const f=e.target.closest("[data-ifilter]");if(f){inboxFilter=f.dataset.ifilter;renderInbox();return}
+  const dg=e.target.closest("[data-del-goal]");if(dg){goals=goals.filter(g=>g.id!==dg.dataset.delGoal);store.set("goals",goals);renderMe();return}
+  const dn=e.target.closest("[data-del-note]");if(dn){notes=notes.filter(n=>n.id!==dn.dataset.delNote);store.set("notes",notes);renderMe();return}
+  const ds=e.target.closest("[data-del-sug]");if(ds){suggestions=suggestions.filter(s=>s.id!==ds.dataset.delSug);store.set("suggestions",suggestions);renderHelp();return}
+  const nf=e.target.closest("[data-filter]");if(nf){noteFilter=nf.dataset.filter;renderMe();return}
+  const st=e.target.closest("[data-sugtype]");if(st){sugType=st.dataset.sugtype;document.querySelectorAll("[data-sugtype]").forEach(b=>b.setAttribute("aria-pressed",String(b===st)));return}
+  const cp=e.target.closest("[data-copy]");if(cp){copyText(document.getElementById(cp.dataset.copy),cp.dataset.label);return}
+});
+document.addEventListener("change",e=>{
+  const g=e.target.closest("[data-goal]");if(g){const goal=goals.find(x=>x.id===g.dataset.goal);if(goal){goal.done=g.checked;store.set("goals",goals);RENDER[current]()}return}
+  const c=e.target.closest("[data-check]");if(c){const [k,i]=c.dataset.check.split("|");checks[k]=checks[k]||{};checks[k][i]=c.checked;store.set("checks",checks)}
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();const id=e.target.id;
+  if(id==="goal-form"){const t=$("#goal-text").value.trim();if(!t)return;goals.push({id:"g"+Date.now(),text:t,strand:$("#goal-strand").value,done:false});store.set("goals",goals);renderMe();toast("Goal added")}
+  if(id==="note-form"){const t=$("#note-text").value.trim();if(!t)return;notes.push({id:"n"+Date.now(),type:$("#note-type").value,ts:new Date().toISOString(),text:t});store.set("notes",notes);renderMe();toast("Saved")}
+  if(id==="sug-form"){const t=$("#sug-text").value.trim();if(!t)return;const s={id:"s"+Date.now(),type:sugType,text:t,date:iso(today)};suggestions.push(s);store.set("suggestions",suggestions);
+    const tmp=document.createElement("div");tmp.textContent=`${sugType} (Year ${curYear()}): ${t}`;document.body.appendChild(tmp);copyText(tmp,"Saved and copied. Paste it into the form or an email.");tmp.remove();renderHelp()}
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)||"now"));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&dataState.messages!=="loading"){loadMessages().then(rerender)}});
+
+/* boot */
+$("#app-name").childNodes[0].nodeValue=CFG.appName;$("#app-sub").textContent=CFG.subtitle;document.title=CFG.appName;
+$("#foot").textContent=CFG.demoDate?"Demo date "+CFG.demoDate+". Goals and notes stay on this device.":"Goals and notes stay on this device.";
+setYearUI();show(location.hash.slice(1)||"now");loadAll();
+</script>
+</body>
+</html>
