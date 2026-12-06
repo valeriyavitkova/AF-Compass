@@ -454,9 +454,7 @@ function renderNow(){
   const inboxNote=dataState.messages==="loading"?"Checking for new messages.":dataState.messages==="error"?"Messages can't be reached right now. Check your connection.":"";
   $("#view-now").innerHTML=`
    ${year?"":yearPickCard()}
-   <div class="card hero"><div class="eyebrow">Year ${y} of 3 · ${pos}</div><h2>${esc(Y.title)}</h2><p>${esc(tc.about)}</p><div class="progress"><i style="width:${Math.round(w.pct*100)}%"></i></div></div>
-   <div class="card"><div class="eyebrow">Focus this term</div><h2>Where to put your effort</h2>
-    <div class="strands text">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div></div>
+   <div class="card hero"><div class="eyebrow">Year ${y} of 3 · ${pos}</div><h2>${esc(Y.title)}</h2><p>${esc(tc.about)}</p><div class="progress"><i style="width:${Math.round(w.pct*100)}%"></i></div><div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="journey">What to focus on this term</button></div></div>
    <div class="card"><div class="eyebrow">This week in 60 seconds</div><h2>${unread.length?`${unread.length} thing${unread.length>1?"s":""} you haven't seen`:"You're up to date"}</h2>
     ${top.length?`<div class="msglist">${top.map(m=>msgHTML(m,true)).join("")}</div>`:`<p class="empty">${inboxNote||"Nothing new from the course team, your tutors or careers."}</p>`}
     <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="inbox">See everything</button></div></div>
