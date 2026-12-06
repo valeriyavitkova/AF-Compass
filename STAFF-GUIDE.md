@@ -1,8 +1,8 @@
 # AF Compass: staff guide
 
-Students see three things that staff control: the inbox, the dates, and the text that describes each year and term. All three are spreadsheets. You never touch the app itself.
+Students see three things that staff control: the messages (the Need to know screen), the dates, and the text that describes each year and term. All three are spreadsheets. You never touch the app itself.
 
-## Posting a message to the inbox
+## Posting a message to Need to know (the app's message screen)
 
 Add a row to `data/messages.csv` (or to the Messages tab of the Google Sheet, if that is set up). One row is one message. The columns:
 
@@ -19,13 +19,13 @@ Add a row to `data/messages.csv` (or to the Messages tab of the Google Sheet, if
 | body | The message. Three sentences is usually enough. Say what the student should do | |
 | link | Optional web address, for example a Moodle page | `https://moodle...` |
 
-Rules that keep the inbox worth opening:
+Rules that keep Need to know worth opening:
 
 - Three or four posts a week per year group is the ceiling. More than that and students stop reading.
 - Must read is for things with a consequence if missed: deadlines, registration, attendance. Everything else is Good to know.
 - Pin at most two messages at a time.
 - Write as a person. "Submission times are on each module's Moodle page" beats "Students are reminded that".
-- Never post anything personal about a student, and nothing you wouldn't put on a noticeboard. There is no login; the inbox is public to anyone with the link.
+- Never post anything personal about a student, and nothing you wouldn't put on a noticeboard. There is no login; the messages are public to anyone with the link.
 - Student tips: when a student suggests a tip through the app, it arrives with you by email or in the feedback form. If it is good, post it with from = Students. No names unless the student asks.
 
 ## Changing the dates and events
@@ -50,7 +50,7 @@ Rules that keep the inbox worth opening:
 
 Open the file on github.com, click the pencil, make the change, click Commit changes. The site updates within a couple of minutes. Spreadsheet files can also be downloaded, edited in Excel, saved as CSV (UTF-8) and uploaded again over the old file.
 
-## Using a Google Sheet instead (recommended for the inbox)
+## Using a Google Sheet instead (recommended for the messages)
 
 This lets the Course Office post from a normal spreadsheet with no GitHub at all.
 

@@ -8,7 +8,7 @@ A guide to university life for the BSc Accounting and Finance degree at Bayes Bu
 |---|---|---|
 | `index.html` | The app | Nobody, normally |
 | `config.js` | Settings: term dates, feedback form link, where the data comes from | Course Director, once a term |
-| `data/messages.csv` | The inbox: what the Course Office, Course Director, tutors and Careers want students to see | Course team, weekly |
+| `data/messages.csv` | Need to know, the message screen: what the Course Office, Course Director, tutors and Careers want students to see | Course team, weekly |
 | `data/content.csv` | What each year and term is about, in the four strands | Course Director, once a year |
 | `data/events.csv` | Key dates and events by year and term | Course Office, once a term |
 | `manifest.webmanifest`, `icon-*.png`, `icon.svg` | Makes it installable on a phone with an icon | Nobody |
@@ -34,7 +34,7 @@ To change anything later, open the file on GitHub, click the pencil icon, edit, 
 
 ## Keeping the app current
 
-- Weekly: add rows to `data/messages.csv` (or the Google Sheet). See STAFF-GUIDE.md.
+- Weekly: add messages (rows) to `data/messages.csv` (or the Google Sheet). See STAFF-GUIDE.md.
 - Start of each term: check `data/events.csv` and the term dates in `config.js`.
 - Start of each year: review `data/content.csv`.
 
@@ -42,5 +42,5 @@ To change anything later, open the file on GitHub, click the pencil icon, edit, 
 
 - The app works offline once loaded, except for new messages, which need a connection.
 - Everything a student types (goals, notes, suggestions) stays in their own browser. Nothing is sent anywhere.
-- If a data file is missing or broken, the app still runs and shows the built-in text with an empty inbox, so a bad edit never takes the app down.
+- If a data file is missing or broken, the app still runs and shows the built-in text with an empty Need to know screen, so a bad edit never takes the app down.
 - To test what students see on a given date, set `demoDate` in `config.js` and clear it afterwards.

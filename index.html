@@ -166,7 +166,7 @@ textarea{min-height:70px;resize:vertical}
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 .tabbar nav{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.tabbar button{position:relative;border:0;background:transparent;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--fg-2)}
+.tabbar button{position:relative;border:0;background:transparent;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:var(--fg-2);white-space:nowrap;letter-spacing:-.01em}
 .tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current="page"]{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -198,7 +198,7 @@ textarea{min-height:70px;resize:vertical}
 
   <div class="tabbar"><nav>
     <button type="button" data-view="now" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Now</button>
-    <button type="button" data-view="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9 6 9-6M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Inbox<span class="badge" id="badge" hidden></span></button>
+    <button type="button" data-view="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>Need to know<span class="badge" id="badge" hidden></span></button>
     <button type="button" data-view="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4l4-6 4 6h4M4 5l8 8 8-8"/></svg>Journey</button>
     <button type="button" data-view="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg>Me</button>
     <button type="button" data-view="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Help</button>
@@ -456,7 +456,7 @@ function renderNow(){
    <div class="card hero"><div class="eyebrow">Year ${y} of 3 · ${pos}</div><h2>${esc(Y.title)}</h2><p>${esc(tc.about)}</p><div class="progress"><i style="width:${Math.round(w.pct*100)}%"></i></div></div>
    <div class="card"><div class="eyebrow">This week in 60 seconds</div><h2>${unread.length?`${unread.length} thing${unread.length>1?"s":""} you haven't seen`:"You're up to date"}</h2>
     ${top.length?`<div class="msglist">${top.map(m=>msgHTML(m,true)).join("")}</div>`:`<p class="empty">${inboxNote||"Nothing new from the course team, your tutors or careers."}</p>`}
-    <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="inbox">Open inbox</button></div></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="inbox">See everything</button></div></div>
    <div class="card"><div class="eyebrow">Focus this term</div><h2>Where to put your effort</h2>
     <div class="strands">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div></div>
    <div class="card"><div class="eyebrow">Coming up</div><h2>Next on your list</h2><div class="evlist">${upcoming.length?upcoming.map(evHTML).join(""):'<p class="empty">Nothing scheduled yet. Open Journey to see the whole year.</p>'}</div>
@@ -475,7 +475,7 @@ function renderInbox(){
   const list=all.filter(m=>inboxFilter==="all"||(inboxFilter==="must"?m.priority==="must":m.category===inboxFilter));
   const note=dataState.messages==="loading"?"Checking for new messages.":dataState.messages==="error"?"Messages can't be reached right now. Check your connection and pull to refresh.":"Posted by the Course Office, the Course Director, personal tutors and Careers. Student tips are approved by the course team.";
   $("#view-inbox").innerHTML=`
-   <div class="card"><h2>Inbox</h2>
+   <div class="card"><h2>Need to know</h2>
     <p class="lead">One place for what the Course Office, the Course Director, your tutors, Careers and other students want you to know. Sorted by what matters, not by who shouted last.</p>
     <div class="chips" role="group" aria-label="Filter">${filters.map(([k,l])=>`<button type="button" data-ifilter="${k}" aria-pressed="${inboxFilter===k}">${l}</button>`).join("")}</div>
     <p class="note-line" style="margin:10px 0 0">${esc(note)}</p></div>
@@ -545,7 +545,7 @@ function renderHelp(){
    <div class="card"><div class="eyebrow">Share with your tutor</div><h2>One page, from what you already wrote</h2><p class="lead">Built from your goals and evidence notes. Your private notes stay private unless you add them here.</p>
     <div class="summary" id="summary-text">${esc(buildSummary(nm))}</div>
     <div class="row" style="margin-top:10px"><button type="button" class="btn primary" data-copy="summary-text" data-label="Copied. Paste it into an email or Teams message.">Copy summary</button><button type="button" class="btn" data-go="me">Edit goals</button></div></div>
-   <div class="card" id="say"><div class="eyebrow">Have your say</div><h2>Help write the next version</h2><p class="lead">Student suggestions become content, with your year on it and no name unless you want one. Tips from students sit in the inbox next to the official messages.</p>
+   <div class="card" id="say"><div class="eyebrow">Have your say</div><h2>Help write the next version</h2><p class="lead">Student suggestions become content, with your year on it and no name unless you want one. Tips from students sit in Need to know next to the official messages.</p>
     <div class="chips" role="group" aria-label="Type">${types.map(t=>`<button type="button" data-sugtype="${esc(t)}" aria-pressed="${sugType===t}">${esc(t)}</button>`).join("")}</div>
     <form class="form" id="sug-form" style="margin-top:10px"><label for="sug-text">What would you tell us?</label><textarea id="sug-text" placeholder="Be specific. The best tips sound like a person, not a leaflet." required></textarea>
      <div class="row"><button type="submit" class="btn primary">Save and copy</button>${fb?`<a class="btn" href="${esc(fb)}" target="_blank" rel="noopener">Open the feedback form</a>`:""}</div>
