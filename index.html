@@ -76,6 +76,7 @@ main{flex:1;padding-bottom:92px;display:flex;flex-direction:column;gap:14px}
 .progress{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:14px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--accent-fg);border-radius:3px}
 .strands{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.strands.text{grid-template-columns:1fr}
 .strand{border-radius:12px;padding:12px;background:var(--surface-2);border-left:4px solid var(--c);min-width:0}
 .strand b{display:block;font-family:var(--display);font-size:12.5px;color:var(--c);margin-bottom:3px}
 .strand span{font-size:13px;color:var(--fg)}
@@ -197,7 +198,7 @@ textarea{min-height:70px;resize:vertical}
   </main>
 
   <div class="tabbar"><nav>
-    <button type="button" data-view="now" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Now</button>
+    <button type="button" data-view="now" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Home</button>
     <button type="button" data-view="inbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>Need to know<span class="badge" id="badge" hidden></span></button>
     <button type="button" data-view="journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h4l4-6 4 6h4M4 5l8 8 8-8"/></svg>Journey</button>
     <button type="button" data-view="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg>Me</button>
@@ -354,7 +355,7 @@ let readIds = new Set(store.get("read",[]));
 let checks = store.get("checks",{});
 let suggestions = store.get("suggestions",[]);
 let meTab = store.get("meTab","goals");
-let noteFilter="All", inboxFilter="all", openMsgs=new Set(), sugType="A tip for other students";
+let noteFilter="All", inboxFilter="all", openMsgs=new Set(), sugType="A tip for other students", journeyAll=false;
 const today = CFG.demoDate ? new Date(CFG.demoDate+"T12:00:00") : new Date(); today.setHours(0,0,0,0);
 let messages = [];             // loaded from CSV; empty means "nothing posted yet"
 let dataState = {messages:"loading", content:"loading", events:"loading"};
@@ -454,11 +455,11 @@ function renderNow(){
   $("#view-now").innerHTML=`
    ${year?"":yearPickCard()}
    <div class="card hero"><div class="eyebrow">Year ${y} of 3 · ${pos}</div><h2>${esc(Y.title)}</h2><p>${esc(tc.about)}</p><div class="progress"><i style="width:${Math.round(w.pct*100)}%"></i></div></div>
+   <div class="card"><div class="eyebrow">Focus this term</div><h2>Where to put your effort</h2>
+    <div class="strands text">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div></div>
    <div class="card"><div class="eyebrow">This week in 60 seconds</div><h2>${unread.length?`${unread.length} thing${unread.length>1?"s":""} you haven't seen`:"You're up to date"}</h2>
     ${top.length?`<div class="msglist">${top.map(m=>msgHTML(m,true)).join("")}</div>`:`<p class="empty">${inboxNote||"Nothing new from the course team, your tutors or careers."}</p>`}
     <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="inbox">See everything</button></div></div>
-   <div class="card"><div class="eyebrow">Focus this term</div><h2>Where to put your effort</h2>
-    <div class="strands">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div></div>
    <div class="card"><div class="eyebrow">Coming up</div><h2>Next on your list</h2><div class="evlist">${upcoming.length?upcoming.map(evHTML).join(""):'<p class="empty">Nothing scheduled yet. Open Journey to see the whole year.</p>'}</div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn small" data-go="journey">See the full year</button></div></div>
    <div class="card"><div class="eyebrow">Your goals</div><h2>${open.length?`${open.length} open goal${open.length>1?"s":""}`:goals.length?"All goals done":"No goals yet"}</h2>
@@ -483,15 +484,19 @@ function renderInbox(){
 }
 function renderJourney(){
   const y=curYear(),w=where();
-  $("#view-journey").innerHTML=`
-   <div class="card"><div class="eyebrow">The moments everyone hits</div><h2>Nobody tells you how to do university. This does.</h2>
-    ${MOMENTS.map(m=>`<details class="moment"><summary>${esc(m.t)}<span class="note-line">open</span></summary><p>${esc(m.p)}</p></details>`).join("")}</div>
-   ${[1,2,3].map(yy=>{const Y=YEARS[yy];const isCur=yy===y;
-   return `<div class="card"><div class="year-head"><h2>${esc(Y.title)}</h2><span>${isCur?"You are here":yy<y?"Done":"Ahead"}</span></div><p class="lead" style="margin-top:6px">${esc(Y.summary)}</p>
+  const years=journeyAll?[1,2,3]:[y];
+  const yearCard=yy=>{const Y=YEARS[yy];const isCur=yy===y;
+   return `<div class="card"><div class="year-head"><h2>${esc(Y.title)}</h2><span>${isCur?"Your year":yy<y?"Done":"Ahead"}</span></div><p class="lead" style="margin-top:6px">${esc(Y.summary)}</p>
    ${TERMS.map(t=>{const tc=Y.terms[t.key];if(!tc)return "";const cur=isCur&&w.term.key===t.key;
      return `<details class="term" ${cur?"open":""}><summary>${t.name}${cur?`<span class="pill">Now, week ${w.week}</span>`:""}</summary><div class="body"><p class="about">${esc(tc.about)}</p>
-      ${Object.entries(tc.focus).map(([k,v])=>`<ul class="plain" style="--c:${STRANDS[k].color}"><li><span><b style="color:${STRANDS[k].color}">${STRANDS[k].label}.</b> ${esc(v)}</span></li></ul>`).join("")}
-      <div class="evlist">${tc.events.length?tc.events.map(evHTML).join(""):'<p class="empty">Dates for this term will appear here.</p>'}</div></div></details>`}).join("")}</div>`}).join("")}`;
+      <div class="strands text">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div>
+      <div class="eyebrow" style="margin-top:4px">Dates this term</div>
+      <div class="evlist">${tc.events.length?tc.events.map(evHTML).join(""):'<p class="empty">Dates for this term will appear here.</p>'}</div></div></details>`}).join("")}</div>`};
+  $("#view-journey").innerHTML=`
+   ${years.map(yearCard).join("")}
+   <div class="row" style="justify-content:center"><button type="button" class="btn small" data-journeyall="${journeyAll?"0":"1"}">${journeyAll?"Show only my year":"See the whole three year journey"}</button></div>
+   <div class="card"><div class="eyebrow">The moments everyone hits</div><h2>Nobody tells you how to do university. This does.</h2>
+    ${MOMENTS.map(m=>`<details class="moment"><summary>${esc(m.t)}<span class="note-line">open</span></summary><p>${esc(m.p)}</p></details>`).join("")}</div>`;
 }
 function renderMe(){
   const byStrand=k=>goals.filter(g=>g.strand===k);
@@ -578,6 +583,7 @@ document.addEventListener("click",e=>{
   const msg=e.target.closest("[data-msg]");if(msg){const id=msg.dataset.msg;if(current==="now"){markRead(id);openMsgs.add(id);show("inbox");return}
     if(openMsgs.has(id))openMsgs.delete(id);else openMsgs.add(id);markRead(id);renderInbox();return}
   const f=e.target.closest("[data-ifilter]");if(f){inboxFilter=f.dataset.ifilter;renderInbox();return}
+  const ja=e.target.closest("[data-journeyall]");if(ja){journeyAll=ja.dataset.journeyall==="1";renderJourney();window.scrollTo({top:0});return}
   const dg=e.target.closest("[data-del-goal]");if(dg){goals=goals.filter(g=>g.id!==dg.dataset.delGoal);store.set("goals",goals);renderMe();return}
   const dn=e.target.closest("[data-del-note]");if(dn){notes=notes.filter(n=>n.id!==dn.dataset.delNote);store.set("notes",notes);renderMe();return}
   const ds=e.target.closest("[data-del-sug]");if(ds){suggestions=suggestions.filter(s=>s.id!==ds.dataset.delSug);store.set("suggestions",suggestions);renderHelp();return}
