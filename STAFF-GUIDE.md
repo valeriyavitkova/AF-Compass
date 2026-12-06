@@ -44,7 +44,18 @@ Rules that keep Need to know worth opening:
 
 ## Changing what a year or term is about
 
-`data/content.csv`, one row per year and term (nine rows). Columns: year, term, yeartitle, yearsummary, about, study, career, growth, people. The four strand columns are the short paragraphs students see under "Where to put your effort". Keep each to two or three sentences, and keep the promise test: describe what the student does, never an outcome they will get.
+`data/content.csv`, one row per year and term (nine rows). Each strand has three cells:
+
+| Columns | What they hold |
+|---|---|
+| year, term | 1, 2 or 3; Autumn, Spring or Summer |
+| yeartitle, yearsummary | The title and one line summary shown at the top of the year |
+| about | What this term is about, one or two sentences, shown on Home and in Journey |
+| study, career, growth, people | The short paragraph for each strand (How to study here, Building your career, Growing as a person, Finding your people) |
+| study_tips, career_tips, growth_tips, people_tips | Tips for that strand this term, one per line in the cell (three is plenty) |
+| study_do, career_do, growth_do, people_do | Things to do this term, one per line. Each appears with a "+ Goal" button so a student can add it to their own goals in one tap. Write them as actions a student can tick off: "Book a CV check on CareersHub", not "Think about your CV" |
+
+To put several items in one cell, press Alt+Enter (Excel) or Ctrl+Enter (Google Sheets) between them. Keep the promise test in every cell: describe what the student does, never an outcome they will get.
 
 ## Editing on GitHub
 

@@ -1,10 +1,154 @@
-year,term,yeartitle,yearsummary,about,study,career,growth,people
-1,Autumn,Year 1: find your feet,"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.","The first term is about habits and people. Year 1 is where you learn how everything works, and the habits you build now are what your Year 2 marks will be made of.","Learn how assessment works here and go to every tutorial. Do the tutorial questions before the tutorial, not after. Finish the Pre-sessional Maths exercises on Moodle in the first few weeks.","Explore, don't apply. Register on CareersHub, go to two workshops, look at what spring weeks and insight days exist. Your degree carries ACA exemptions; you don't need to decide on accountancy now, but know the door is there.","Build a weekly routine with sleep, money and travel time in it. If you're commuting, plan where the gaps in your day go.",Join one society and one professional network. Say hello to the person next to you in the first tutorial; everyone is as new as you.
-1,Spring,Year 1: find your feet,"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.",Term 2 is where feedback turns into better work. You have marks and comments from term 1; use them.,"Act on term 1 feedback: read every comment and write down one thing to change. Start revision in week 6, not week 11.",Apply for one spring insight programme or insight day and book a slot with a careers consultant. One application done properly beats five done quickly.,"Review how term 1 went and what you'd change. If money is tight, Student Funding exists for exactly this.",Take a small role in a society or a project. Being responsible for something is how acquaintances become friends.
-1,Summer,Year 1: find your feet,"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.","Exams, then the long break. The summer is where CVs get built and where people rest; do both.","Revise with past papers and the tutorial questions. Before September, look at the Stage 2 Moodle page so Year 2 doesn't arrive as a surprise.","Get one piece of real experience: a job, volunteering, an insight programme or a summer school. Write a two line note about each week while you remember it.","Rest properly. Write a short summer update for yourself before Year 2 starts: what you did, what you want from next year.",Keep one or two university friendships going over the break.
-2,Autumn,Year 2: build and apply,"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.","Year 2 marks count towards your degree, and the placement season opens in the same month. Plan the term before it plans you.",Year 2 marks count. Get the core modules right first; electives come after. Use office hours; module leaders expect you to.,"Placement and summer internship applications open now and deadlines cluster in October and November. Two applications a week, done well, beats ten in a weekend.","Decide early about paid work: how many hours, and which days are protected for study. Be realistic about commuting and sleep.",Mentor a Year 1 group if you can. Explaining things to someone a year behind you is the fastest way to understand them yourself.
-2,Spring,Year 2: build and apply,"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.","Choices term: Year 3 electives, project route, maybe a placement year. Decide with your own direction in mind.","Choose Year 3 electives with your own direction in mind, not your friends' choices. Ask the module leaders what the assessment looks like.",Summer internship deadlines and interviews. Practise with the careers team before the real thing; mock interviews are free.,"If a placement year is on the table, work through the money side now: rent, travel, what changes.","Start building your network: the alumni LinkedIn group, one alumni event, one conversation a month with someone doing a job you're curious about."
-2,Summer,Year 2: build and apply,"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.","Internship, placement or work, and the Project Handbook before September.",Think about the Final Year Project versus an Applied Research Project. Read the Project Handbook before September.,"Internship or placement if you have one; if not, a job or volunteering still counts. Keep your evidence notes weekly.",Plan Year 3 as a job search year as well as a study year. The two collide in October unless you plan for it.,Stay in touch with the people you meet over the summer. They are your first professional network.
-3,Autumn,Year 3: the year it all comes together,"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.","Graduate applications open in September and the project route is chosen this term, before the projects themselves start in January. Decide early which days are for applications and keep the rest for the degree.","Read the Project Handbook now. Projects are allocated at the start of Term 2 and the plan is due by the end of week 3, so the autumn is for choosing between the Applied Research Project and the Final Year Project and getting the reading done. Stage 3 is 150 credits, so the load is real.","Graduate scheme deadlines are now. Apply in September and October, not after Christmas. The Industry Projects launch in December: a project with a real partner won't get you a job by itself, but it gives you something real to talk about in interviews.","Pace yourself. Two applications a week, done properly. Rejections are normal and say little about you.","Keep the cohort together: study groups, project teams, society roles. Final year goes quickly."
-3,Spring,Year 3: the year it all comes together,"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.","Project term. Allocation in week 1, the plan by the end of week 3, preliminary findings in the last week of term. Protect the weeks after Easter for the write-up and the exams.","Your project runs on a tight clock: first meeting in week 2, plan in by the end of week 3, feedback within two weeks, reading week for the literature review and the methodology. Go to every supervisor meeting; attendance and engagement count.","Second round deadlines, smaller firms, further study, roles outside finance. The first offer doesn't have to be the dream job.","Think about what you want the first year after graduation to feel like, not just what it's called.",Make time for the people you'll miss. Join the alumni group now; it's where the events and stories keep going.
-3,Summer,Year 3: the year it all comes together,"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.","Final exams, then graduation.",Final exams. Then it's done.,"A job to start, or a plan for the summer search. Keep your evidence bank; every interview to come will use it.",Reflect on three years. Keep what worked.,Graduation. Stay in the alumni group and come back to speak to Year 1 one day.
+year,term,yeartitle,yearsummary,about,study,study_tips,study_do,career,career_tips,career_do,growth,growth_tips,growth_do,people,people_tips,people_do
+1,Autumn,Year 1: find your feet,"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.","The first term is about habits and people. Year 1 is where you learn how everything works, and the habits you build now are what your Year 2 marks will be made of.","Learn how assessment works here and go to every tutorial. Do the tutorial questions before the tutorial, not after. Finish the Pre-sessional Maths exercises on Moodle in the first few weeks.","Lectures introduce; tutorials are where you learn. Treat the tutorial questions as the real work.
+Finance and accounting build week on week. If week 3 is shaky, week 6 collapses, so ask early.
+The module Moodle page is the source of truth for what is assessed and when.","Finish the Pre-sessional Maths exercises on Moodle
+Go to office hours once this term, with one specific question
+Find one person in each tutorial to compare answers with","Explore, don't apply. Register on CareersHub, go to two workshops, look at what spring weeks and insight days exist. Your degree carries ACA exemptions; you don't need to decide on accountancy now, but know the door is there.","First year is for looking, not applying. Nobody expects a CV yet.
+Spring weeks and insight days are the first year route in; most open in October and November.
+Everything you join this term is a line on next year's CV, if you write it down.","Register on CareersHub and go to two workshops
+Look at the spring week list and pick one to apply for in term 2
+Start an evidence note: two lines on anything you organised, presented or fixed","Build a weekly routine with sleep, money and travel time in it. If you're commuting, plan where the gaps in your day go.","Sleep, food and travel time are study time; plan them first.
+Money gets tight around weeks 6 to 8 for most people. Look at a budget before it does.
+If something is wrong at home or in halls, tell someone early; it is not a mark against you.","Write a weekly routine with lectures, tutorials, work and rest in it
+Look at the Student Funding page once, so you know it exists
+Set one goal for the term in Me and look at it again in week 8",Join one society and one professional network. Say hello to the person next to you in the first tutorial; everyone is as new as you.,"The people you sit with in week 1 don't have to be the people you sit with in week 10.
+Societies are the easiest way to meet people outside your course.
+Commuters: one friend who also commutes makes the 8am lecture survivable.","Join one society and the alumni LinkedIn group
+Go to one event with people you don't know yet
+Say hello to the person next to you in the first tutorial"
+1,Spring,Year 1: find your feet,"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.",Term 2 is where feedback turns into better work. You have marks and comments from term 1; use them.,"Act on term 1 feedback: read every comment and write down one thing to change. Start revision in week 6, not week 11.","Feedback is the only free tuition you will get. Read every comment twice.
+Revision starts in week 6. Past papers are on Moodle; use them with the clock running.
+If a module scares you, that is the one to take to office hours.","Write one thing to change for each piece of term 1 feedback
+Book an Academic Skills session on revision or exam technique
+Do one past paper under exam conditions before Easter",Apply for one spring insight programme or insight day and book a slot with a careers consultant. One application done properly beats five done quickly.,"One application done properly beats five done quickly.
+A careers consultant will read your CV before you send it; that is their job.
+Insight days are for asking questions, not for impressing anyone.","Apply for one spring insight programme or insight day
+Book a slot with a careers consultant on CareersHub
+Go to one employer event and ask one question","Review how term 1 went and what you'd change. If money is tight, Student Funding exists for exactly this.","Term 1 results are information, not a verdict.
+If money is tight, Student Funding exists for exactly this; ask before it is urgent.
+Term 2 is long. Plan one thing a week that isn't work.","Write a short review of term 1: what worked, what you would change
+Check your budget against what actually happened
+Keep one weekly slot that is yours: sport, music, a walk",Take a small role in a society or a project. Being responsible for something is how acquaintances become friends.,"Taking a small role in a society turns acquaintances into friends.
+Study groups work when they are small and regular.
+Class reps carry things to the SSLC that you might not want to say yourself.","Take on one small responsibility in a society or project
+Form a revision group of three or four before week 6
+Tell your class rep one thing that's working and one that isn't"
+1,Summer,Year 1: find your feet,"Settle in, learn how studying here works, meet people, and start looking at careers with no pressure to decide anything yet.","Exams, then the long break. The summer is where CVs get built and where people rest; do both.","Revise with past papers and the tutorial questions. Before September, look at the Stage 2 Moodle page so Year 2 doesn't arrive as a surprise.","Past papers under timed conditions beat rereading notes.
+The Stage 2 Moodle page tells you what September looks like; read it in August.
+Marks count from Year 2, so Year 1 exam technique is practice for when it matters.","Revise with past papers and the tutorial questions
+Look at the Stage 2 Moodle page before September
+Write down the three habits that worked this year","Get one piece of real experience: a job, volunteering, an insight programme or a summer school. Write a two line note about each week while you remember it.","Any real experience counts: a job, volunteering, an insight week, a summer school.
+Write down each week what you did while you remember it; October you will be grateful.
+Year 2 placement applications open in September; the summer is when the CV gets built.","Get one piece of real experience, paid or unpaid
+Write a two line evidence note for each week
+Draft a one page CV using the careers team's template","Rest properly. Write a short summer update for yourself before Year 2 starts: what you did, what you want from next year.","Rest is part of the plan, not a break from it.
+A summer update written for yourself is the best start to Year 2.
+Decide now how many hours of paid work Year 2 can take.","Write a short summer update: what you did, what you want from Year 2
+Rest properly for at least two weeks
+Plan Year 2 paid work hours before term starts",Keep one or two university friendships going over the break.,"University friendships need one message over the summer to survive it.
+People you meet in summer jobs are your first professional network.
+Year 2 mentoring of first years starts in September; think about whether you would like to do it.","Keep one or two university friendships going over the break
+Connect with people from your summer work on LinkedIn
+Join the alumni LinkedIn group: Bayes BSc Accounting and Finance Students and Alumni"
+2,Autumn,Year 2: build and apply,"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.","Year 2 marks count towards your degree, and the placement season opens in the same month. Plan the term before it plans you.",Year 2 marks count. Get the core modules right first; electives come after. Use office hours; module leaders expect you to.,"Year 2 marks count towards your degree. Treat week 1 as week 1.
+Core modules first; electives come after.
+Module leaders expect to see you in office hours. Go once with a specific question.","Read the assessment pattern for every module in week 1
+Set a weekly slot for each module's tutorial questions
+Go to office hours once with a specific question","Placement and summer internship applications open now and deadlines cluster in October and November. Two applications a week, done well, beats ten in a weekend.","Placement and summer internship applications open now; the big names close in October and November.
+Two applications a week, done well, beats ten in a weekend.
+Psychometric tests are learnable; practise before the real ones.","Enrol on the Placements Moodle page and set up alerts
+Book a CV check on CareersHub before your first application
+Practise one numerical and one situational judgement test","Decide early about paid work: how many hours, and which days are protected for study. Be realistic about commuting and sleep.","Decide early about paid work: how many hours, and which days are protected for study.
+Commuting time is reading time if you plan it, and lost time if you don't.
+Application season brings rejections; they are information about fit, not about you.","Write down your paid work hours and your protected study days
+Set two goals for the term: one study, one career
+If you miss two weeks of anything, tell your tutor that week",Mentor a Year 1 group if you can. Explaining things to someone a year behind you is the fastest way to understand them yourself.,"Mentoring a Year 1 group is the fastest way to understand your own first year.
+Year 2 is when society roles get handed out; take one.
+The people in your study group now are the people you will ask about jobs later.","Volunteer as a Year 1 mentor or for a society committee
+Form a regular study group for the hardest module
+Go to one alumni or employer event with someone from your course"
+2,Spring,Year 2: build and apply,"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.","Choices term: Year 3 electives, project route, maybe a placement year. Decide with your own direction in mind.","Choose Year 3 electives with your own direction in mind, not your friends' choices. Ask the module leaders what the assessment looks like.","Choose electives for where you want to go, not for who else is taking them.
+Ask module leaders what the assessment looks like before you choose.
+The project route (ARP or FYP) is decided next year, but the Project Handbook is worth a look now.","Go to the Stage 2 options briefing and use the elective selection window
+Ask one module leader about their elective's assessment
+Do one past paper per module before Easter",Summer internship deadlines and interviews. Practise with the careers team before the real thing; mock interviews are free.,"Summer internship interviews happen now; mock interviews with the careers team are free.
+Study abroad and a placement year both need a decision this term.
+Commercial awareness is ten minutes of reading a day, not a course.","Book a mock interview on CareersHub
+Decide on study abroad or a placement year, and apply if the answer is yes
+Read one business story a day and write one sentence on it","If a placement year is on the table, work through the money side now: rent, travel, what changes.","A placement year changes the money: rent, travel, what you earn. Work it through now.
+Term 2 workload peaks around week 8; plan the weeks before it.
+If you are behind, Academic Skills and your tutor are the two first calls.","Work through the money side of a placement year or study abroad
+Review your term 1 results and write one change for term 2
+Book an Academic Skills session if any module is slipping","Start building your network: the alumni LinkedIn group, one alumni event, one conversation a month with someone doing a job you're curious about.","Alumni events are the easiest networking there is: they came to meet you.
+One conversation a month with someone doing a job you are curious about builds a network by Year 3.
+The alumni LinkedIn group is where events and stories appear first.","Go to one alumni event and have one conversation
+Message one alumnus on LinkedIn with a specific question
+Join the alumni LinkedIn group if you haven't"
+2,Summer,Year 2: build and apply,"Marks count from here. This is the placement and internship year, and the year you choose your path through the degree.","Internship, placement or work, and the Project Handbook before September.",Think about the Final Year Project versus an Applied Research Project. Read the Project Handbook before September.,"Read the Project Handbook before September: ARP or FYP is the biggest choice of Year 3.
+Final year applications open in September; the summer is when you plan around them.
+Year 2 results tell you what to shore up; look at them properly.","Read the Project Handbook
+Decide, provisionally, between the Applied Research Project and the Final Year Project
+Write down what your Year 2 results tell you to fix","Internship or placement if you have one; if not, a job or volunteering still counts. Keep your evidence notes weekly.","Internship or placement if you have one; a job or volunteering counts just as much.
+Evidence notes weekly; interviews in September will use them.
+Graduate scheme deadlines start in September. Have a CV ready by August.","Keep a weekly evidence note
+Update your CV by the end of August
+List the five employers you will apply to in September, with their deadlines",Plan Year 3 as a job search year as well as a study year. The two collide in October unless you plan for it.,"Plan Year 3 as a job search year as well as a study year; the two collide in October unless you plan for it.
+Rest before final year; it is the busiest year by some distance.
+Decide which two days a week will be for applications.","Write a one page plan for Year 3: applications, project, modules
+Take two weeks off properly
+Set the two application days a week before term starts",Stay in touch with the people you meet over the summer. They are your first professional network.,"People you meet over the summer are your first professional network; keep in touch.
+The study group from Year 2 is worth keeping for the project year.
+Final year goes quickly; decide who you want to spend it with.","Connect on LinkedIn with people from your summer work
+Agree with two coursemates to keep a study group going in Year 3
+Say yes to one social thing in September"
+3,Autumn,Year 3: the year it all comes together,"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.","Graduate applications open in September and the project route is chosen this term, before the projects themselves start in January. Decide early which days are for applications and keep the rest for the degree.","Read the Project Handbook now. Projects are allocated at the start of Term 2 and the plan is due by the end of week 3, so the autumn is for choosing between the Applied Research Project and the Final Year Project and getting the reading done. Stage 3 is 150 credits, so the load is real.","Projects are allocated at the start of Term 2 and the plan is due by the end of week 3; the autumn is for choosing and reading.
+Stage 3 is 150 credits; the load is real, so plan it.
+The Project Handbook answers most questions before you ask them.","Read the Project Handbook and go to the project introduction talk
+Choose between the Applied Research Project and the Final Year Project
+Start the reading for your likely project area","Graduate scheme deadlines are now. Apply in September and October, not after Christmas. The Industry Projects launch in December: a project with a real partner won't get you a job by itself, but it gives you something real to talk about in interviews.","Graduate scheme deadlines are now; apply in September and October, not after Christmas.
+Two applications a week, done properly.
+The Industry Projects won't get you a job by themselves, but they give you real work to talk about in interviews.","List your target employers and their deadlines
+Book a CV check and a mock interview on CareersHub
+Go to the Industry Projects launch in December","Pace yourself. Two applications a week, done properly. Rejections are normal and say little about you.","Pace yourself; rejections are normal and say little about you.
+Decide in September which two days a week are for applications.
+If things get heavy, tell your tutor before week 8, not after.","Set two application days a week and keep to them
+Write down how you will know if you are overloaded, and who you will tell
+Book one thing a week that isn't work","Keep the cohort together: study groups, project teams, society roles. Final year goes quickly.","Keep the cohort together: study groups, project teams, society roles.
+Alumni from the degree are easiest to find in the LinkedIn group.
+Final year goes quickly; the people matter as much as the marks.","Keep or form a study group for the project year
+Go to the finance careers panel with alumni
+Take or keep one society role"
+3,Spring,Year 3: the year it all comes together,"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.","Project term. Allocation in week 1, the plan by the end of week 3, preliminary findings in the last week of term. Protect the weeks after Easter for the write-up and the exams.","Your project runs on a tight clock: first meeting in week 2, plan in by the end of week 3, feedback within two weeks, reading week for the literature review and the methodology. Go to every supervisor meeting; attendance and engagement count.","First project meeting in week 2, plan in by the end of week 3, feedback within two weeks.
+Reading week is for the literature review and the methodology.
+Attendance and engagement in supervisor meetings count.","Go to every supervisor meeting with a written update
+Submit the project plan by the end of week 3
+Use reading week for the literature review and the methodology","Second round deadlines, smaller firms, further study, roles outside finance. The first offer doesn't have to be the dream job.","Second round deadlines, smaller firms, further study and roles outside finance are all live now.
+The first offer doesn't have to be the dream job.
+A masters application needs a reference; ask early.","Apply to two smaller firms you hadn't considered
+Talk to a careers consultant about further study or alternatives
+Ask a referee in good time if you are applying for a masters","Think about what you want the first year after graduation to feel like, not just what it's called.","Think about what you want the first year after graduation to feel like, not just what it is called.
+The NSS matters for the degree; wait until you've heard from the student ambassadors and reps, then do it properly.
+Protect the weeks after Easter.","Complete the NSS once you've heard from the student ambassadors and your class reps
+Write a paragraph on what next year should feel like
+Plan the weeks after Easter now",Make time for the people you'll miss. Join the alumni group now; it's where the events and stories keep going.,"Make time for the people you will miss.
+Join the alumni group now; it is where the events and stories keep going.
+Your project team and study group are your first professional reference network.","Join the alumni LinkedIn group
+Plan one cohort event before the exams
+Thank your supervisor and your tutor; it matters more than you think"
+3,Summer,Year 3: the year it all comes together,"Graduate applications open in September, before your final year has really started. Plan the year so study and applications don't collide.","Final exams, then graduation.",Final exams. Then it's done.,"Past papers under timed conditions, as every year.
+Final exams are the last thing that counts; give them the same plan as any term.
+Keep a copy of your project; you will want it for interviews.","Revise with past papers under timed conditions
+Submit the project and keep a copy
+Check the graduation dates and what you need to do","A job to start, or a plan for the summer search. Keep your evidence bank; every interview to come will use it.","A job to start, or a plan for the summer search.
+Keep your evidence bank; every interview to come will use it.
+Graduate roles keep opening over the summer; the September deadlines were not the only ones.","Write a summer search plan if you don't have a role yet
+Update your CV with the project
+Ask the careers team how long you can use the service after graduating",Reflect on three years. Keep what worked.,"Reflect on three years; keep what worked.
+The first year after graduation is a year, not a verdict.
+Rest.","Write a one page reflection on the three years
+Write down the habits that worked
+Take a proper break before whatever is next",Graduation. Stay in the alumni group and come back to speak to Year 1 one day.,"Stay in the alumni group and come back to speak to Year 1 one day.
+Graduation is the last time the whole cohort is in one room.
+Keep two or three people close; that is a network.","Go to graduation and the cohort events around it
+Connect with your cohort on LinkedIn
+Offer to speak to or mentor a Year 1 group next year"

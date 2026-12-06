@@ -80,6 +80,13 @@ main{flex:1;padding-bottom:92px;display:flex;flex-direction:column;gap:14px}
 .strand{border-radius:12px;padding:12px;background:var(--surface-2);border-left:4px solid var(--c);min-width:0}
 .strand b{display:block;font-family:var(--display);font-size:12.5px;color:var(--c);margin-bottom:3px}
 .strand span{font-size:13px;color:var(--fg)}
+.strand .sub{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.strand .sub .eyebrow{margin-bottom:4px}
+.strand .sub ul.plain li{font-size:13px}
+.strand .do{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:4px 0;font-size:13px}
+.strand .do span{flex:1;min-width:0}
+.strand .do .btn{flex:none;white-space:nowrap}
+.strand .do .btn:disabled{opacity:.6;cursor:default}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
 .ev{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
 .evlist .ev:first-child{border-top:0;padding-top:0}
@@ -409,6 +416,7 @@ function parseCSV(text){const rows=[];let row=[],field="",inQ=false;
 function csvObjects(text){const rows=parseCSV(text.replace(/^﻿/,"")).filter(r=>r.some(x=>String(x).trim()!==""));if(rows.length<2)return[];
   const head=rows[0].map(h=>h.trim().toLowerCase());return rows.slice(1).map(r=>{const o={};head.forEach((h,i)=>o[h]=(r[i]||"").trim());return o})}
 const norm = s=>String(s||"").trim().toLowerCase();
+const splitList = v=>String(v||"").split(/\r?\n|\s\|\s/).map(x=>x.trim()).filter(Boolean);
 const FROM_MAP={office:"office","course office":"office",director:"director","course director":"director",tutor:"tutor","personal tutor":"tutor","personal tutors":"tutor",careers:"careers","careers team":"careers",students:"students",student:"students",industry:"industry","industry partner":"industry"};
 const TYPE_MAP={deadline:"deadline",deadlines:"deadline",opportunity:"opportunity",opportunities:"opportunity",event:"event",events:"event",wellbeing:"wellbeing","looking after yourself":"wellbeing",admin:"admin","how things work":"admin",tip:"tip","student tip":"tip"};
 const STRAND_MAP={study:"academic",academic:"academic","how to study here":"academic",career:"employ",employ:"employ",employability:"employ","building your career":"employ",growth:"personal",personal:"personal","growing as a person":"personal",people:"social",social:"social","finding your people":"social"};
@@ -428,6 +436,8 @@ async function loadContent(){
   try{const rows=csvObjects(await fetchText(CFG.contentUrl));let n=0;
     rows.forEach(r=>{const y=parseInt(r.year,10),t=TERM_MAP[norm(r.term)];if(!YEARS[y]||!t)return;const tc=YEARS[y].terms[t];n++;
       if(r.about)tc.about=r.about;if(r.study)tc.focus.academic=r.study;if(r.career)tc.focus.employ=r.career;if(r.growth)tc.focus.personal=r.growth;if(r.people)tc.focus.social=r.people;
+      tc.tips={academic:splitList(r.study_tips),employ:splitList(r.career_tips),personal:splitList(r.growth_tips),social:splitList(r.people_tips)};
+      tc.dos={academic:splitList(r.study_do),employ:splitList(r.career_do),personal:splitList(r.growth_do),social:splitList(r.people_do)};
       if(r.yeartitle)YEARS[y].title=r.yeartitle;if(r.yearsummary)YEARS[y].summary=r.yearsummary});
     dataState.content=n?"ok":"empty"}catch(e){dataState.content="error"}
 }
@@ -483,11 +493,15 @@ function renderInbox(){
 function renderJourney(){
   const y=curYear(),w=where();
   const years=journeyAll?[1,2,3]:[y];
+  const wasOpen=new Set([...document.querySelectorAll("#view-journey details.term[open]")].map(dd=>dd.dataset.key));
   const yearCard=yy=>{const Y=YEARS[yy];const isCur=yy===y;
    return `<div class="card"><div class="year-head"><h2>${esc(Y.title)}</h2><span>${isCur?"Your year":yy<y?"Done":"Ahead"}</span></div><p class="lead" style="margin-top:6px">${esc(Y.summary)}</p>
    ${TERMS.map(t=>{const tc=Y.terms[t.key];if(!tc)return "";const cur=isCur&&w.term.key===t.key;
-     return `<details class="term" ${cur?"open":""}><summary>${t.name}${cur?`<span class="pill">Now, week ${w.week}</span>`:""}</summary><div class="body"><p class="about">${esc(tc.about)}</p>
-      <div class="strands text">${Object.entries(tc.focus).map(([k,v])=>`<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span></div>`).join("")}</div>
+     return `<details class="term" data-key="${yy}-${t.key}" ${cur||wasOpen.has(yy+"-"+t.key)?"open":""}><summary>${t.name}${cur?`<span class="pill">Now, week ${w.week}</span>`:""}</summary><div class="body"><p class="about">${esc(tc.about)}</p>
+      <div class="strands text">${Object.entries(tc.focus).map(([k,v])=>{const tips=(tc.tips||{})[k]||[],dos=(tc.dos||{})[k]||[];
+        return `<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span>
+         ${tips.length?`<div class="sub"><div class="eyebrow">Tips</div><ul class="plain">${tips.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}
+         ${dos.length?`<div class="sub"><div class="eyebrow">Things to do this term</div>${dos.map(a=>{const have=goals.some(g=>g.text===a);return `<div class="do"><span>${esc(a)}</span><button type="button" class="btn small" data-addgoal="${esc(a)}" data-strand="${k}" ${have?"disabled":""}>${have?"In my goals":"+ Goal"}</button></div>`}).join("")}</div>`:""}</div>`}).join("")}</div>
       <div class="eyebrow" style="margin-top:4px">Dates this term</div>
       <div class="evlist">${tc.events.length?tc.events.map(evHTML).join(""):'<p class="empty">Dates for this term will appear here.</p>'}</div></div></details>`}).join("")}</div>`};
   $("#view-journey").innerHTML=`
@@ -582,6 +596,8 @@ document.addEventListener("click",e=>{
     if(openMsgs.has(id))openMsgs.delete(id);else openMsgs.add(id);markRead(id);renderInbox();return}
   const f=e.target.closest("[data-ifilter]");if(f){inboxFilter=f.dataset.ifilter;renderInbox();return}
   const ja=e.target.closest("[data-journeyall]");if(ja){journeyAll=ja.dataset.journeyall==="1";renderJourney();window.scrollTo({top:0});return}
+  const ag=e.target.closest("[data-addgoal]");if(ag){const t=ag.dataset.addgoal;if(!goals.some(g=>g.text===t)){goals.push({id:"g"+Date.now(),text:t,strand:ag.dataset.strand||"academic",done:false});store.set("goals",goals);toast("Added to your goals")}
+    const sy=window.scrollY;renderJourney();window.scrollTo({top:sy});return}
   const dg=e.target.closest("[data-del-goal]");if(dg){goals=goals.filter(g=>g.id!==dg.dataset.delGoal);store.set("goals",goals);renderMe();return}
   const dn=e.target.closest("[data-del-note]");if(dn){notes=notes.filter(n=>n.id!==dn.dataset.delNote);store.set("notes",notes);renderMe();return}
   const ds=e.target.closest("[data-del-sug]");if(ds){suggestions=suggestions.filter(s=>s.id!==ds.dataset.delSug);store.set("suggestions",suggestions);renderHelp();return}
