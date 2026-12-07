@@ -80,7 +80,12 @@ main{flex:1;padding-bottom:92px;display:flex;flex-direction:column;gap:14px}
 .strand{border-radius:12px;padding:12px;background:var(--surface-2);border-left:4px solid var(--c);min-width:0}
 .strand b{display:block;font-family:var(--display);font-size:12.5px;color:var(--c);margin-bottom:3px}
 .strand span{font-size:13px;color:var(--fg)}
-.strand .sub{margin-top:10px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.strand details.more{margin-top:10px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent);padding-top:8px}
+.strand details.more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--c)}
+.strand details.more summary::-webkit-details-marker{display:none}
+.strand details.more summary > span:first-child::before{content:"+ ";font-weight:700}
+.strand details.more[open] summary > span:first-child::before{content:"\2013  "}
+.strand .sub{margin-top:10px}
 .strand .sub .eyebrow{margin-bottom:4px}
 .strand .sub ul.plain li{font-size:13px}
 .strand .do{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;padding:4px 0;font-size:13px}
@@ -494,14 +499,17 @@ function renderJourney(){
   const y=curYear(),w=where();
   const years=journeyAll?[1,2,3]:[y];
   const wasOpen=new Set([...document.querySelectorAll("#view-journey details.term[open]")].map(dd=>dd.dataset.key));
+  const tilesOpen=new Set([...document.querySelectorAll("#view-journey details.more[open]")].map(dd=>dd.dataset.key));
   const yearCard=yy=>{const Y=YEARS[yy];const isCur=yy===y;
    return `<div class="card"><div class="year-head"><h2>${esc(Y.title)}</h2><span>${isCur?"Your year":yy<y?"Done":"Ahead"}</span></div><p class="lead" style="margin-top:6px">${esc(Y.summary)}</p>
    ${TERMS.map(t=>{const tc=Y.terms[t.key];if(!tc)return "";const cur=isCur&&w.term.key===t.key;
      return `<details class="term" data-key="${yy}-${t.key}" ${cur||wasOpen.has(yy+"-"+t.key)?"open":""}><summary>${t.name}${cur?`<span class="pill">Now, week ${w.week}</span>`:""}</summary><div class="body"><p class="about">${esc(tc.about)}</p>
       <div class="strands text">${Object.entries(tc.focus).map(([k,v])=>{const tips=(tc.tips||{})[k]||[],dos=(tc.dos||{})[k]||[];
+        const tkey=`${yy}-${t.key}-${k}`;const done=dos.filter(a=>goals.some(g=>g.text===a)).length;
         return `<div class="strand" style="--c:${STRANDS[k].color}"><b>${STRANDS[k].label}</b><span>${esc(v)}</span>
-         ${tips.length?`<div class="sub"><div class="eyebrow">Tips</div><ul class="plain">${tips.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}
-         ${dos.length?`<div class="sub"><div class="eyebrow">Things to do this term</div>${dos.map(a=>{const have=goals.some(g=>g.text===a);return `<div class="do"><span>${esc(a)}</span><button type="button" class="btn small" data-addgoal="${esc(a)}" data-strand="${k}" ${have?"disabled":""}>${have?"In my goals":"+ Goal"}</button></div>`}).join("")}</div>`:""}</div>`}).join("")}</div>
+         ${tips.length||dos.length?`<details class="more" data-key="${tkey}" ${tilesOpen.has(tkey)?"open":""}><summary><span>Tips and things to do</span><span class="note-line">${dos.length?`${done} of ${dos.length} in your goals`:""}</span></summary>
+          ${tips.length?`<div class="sub"><div class="eyebrow">Tips</div><ul class="plain">${tips.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul></div>`:""}
+          ${dos.length?`<div class="sub"><div class="eyebrow">Things to do this term</div>${dos.map(a=>{const have=goals.some(g=>g.text===a);return `<div class="do"><span>${esc(a)}</span><button type="button" class="btn small" data-addgoal="${esc(a)}" data-strand="${k}" ${have?"disabled":""}>${have?"In my goals":"+ Goal"}</button></div>`}).join("")}</div>`:""}</details>`:""}</div>`}).join("")}</div>
       <div class="eyebrow" style="margin-top:4px">Dates this term</div>
       <div class="evlist">${tc.events.length?tc.events.map(evHTML).join(""):'<p class="empty">Dates for this term will appear here.</p>'}</div></div></details>`}).join("")}</div>`};
   $("#view-journey").innerHTML=`
