@@ -122,6 +122,13 @@ main{flex:1;padding-bottom:92px;display:flex;flex-direction:column;gap:14px}
 .msg .pin{font-size:11px;color:var(--fg-2)}
 .msg .ml{margin-top:8px;font-size:13px}
 .msglist{display:flex;flex-direction:column;gap:8px}
+.wk{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 4px 2px;font-family:var(--display);font-weight:700;font-size:13px}
+details.hist{border:1px solid var(--line);border-radius:12px;padding:4px 12px 10px;background:var(--surface)}
+details.hist summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;font-family:var(--display);font-weight:700;font-size:14px}
+details.hist summary::-webkit-details-marker{display:none}
+details.hist summary > span:first-child::before{content:"+ "}
+details.hist[open] summary > span:first-child::before{content:"\2013  "}
+details.hist .wk{padding-top:10px}
 .badge{position:absolute;top:4px;right:calc(50% - 22px);min-width:16px;height:16px;border-radius:8px;background:var(--must);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
 .note-line{font-size:12px;color:var(--fg-2)}
 .term{border-top:1px solid var(--line);padding:12px 0}
@@ -382,10 +389,15 @@ const fmt = s=>{const dt=d(s);return isNaN(dt)?esc(s):`${dt.getDate()} ${MON[dt.
 const curYear = ()=>year||1;
 function where(){
   for(const t of TERMS){const s=d(t.start),e=d(t.end);
-    if(today>=s&&today<=e){const wk=Math.floor((today-s)/864e5/7)+1;return {term:t,week:wk,pct:Math.min(1,(today-s)/(e-s))}}}
+    if(today>=s&&today<=e){const wk=Math.floor(Math.round((today-s)/864e5)/7)+1;return {term:t,week:wk,pct:Math.min(1,(today-s)/(e-s))}}}
   const next=TERMS.find(t=>d(t.start)>today);
   return next?{term:next,week:0,pct:0,before:true}:{term:TERMS[TERMS.length-1],week:TERMS[TERMS.length-1].weeks,pct:1,after:true};
 }
+function weekOf(ds){const dt=d(ds);if(isNaN(dt))return {key:"undated",label:"Undated",term:null};
+  for(const t of TERMS){const st=d(t.start),en=d(t.end);if(dt>=st&&dt<=en){const wk=Math.floor(Math.round((dt-st)/864e5)/7)+1;const ws=new Date(st.getFullYear(),st.getMonth(),st.getDate()+(wk-1)*7),we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+4);
+    return {key:`${t.key}-${String(wk).padStart(2,"0")}`,label:`Week ${wk}`,sub:`${ws.getDate()} to ${we.getDate()} ${MON[we.getMonth()]} · ${t.name}`,term:t.key,week:wk}}}
+  const next=TERMS.find(t=>d(t.start)>dt);if(next)return {key:`gap-${next.key}`,label:`Before ${next.name.toLowerCase()}`,sub:"",term:next.key,week:0};
+  const last=TERMS[TERMS.length-1];return {key:"post",label:`After ${last.name.toLowerCase()}`,sub:"",term:last.key,week:99}}
 function allEvents(y){return Object.values(YEARS[y].terms).flatMap(t=>t.events).sort((a,b)=>a.date<b.date?-1:1)}
 function nextMeeting(y){return allEvents(y).find(e=>e.meeting&&d(e.date)>=new Date(today-6*864e5))||allEvents(y).filter(e=>e.meeting).pop()}
 function evHTML(e){const c=STRANDS[e.strand]||STRANDS.academic;const dt=d(e.date);
@@ -493,7 +505,21 @@ function renderInbox(){
     <p class="lead">One place for what the Course Office, the Course Director, your tutors, Careers and other students want you to know. Sorted by what matters, not by who shouted last.</p>
     <div class="chips" role="group" aria-label="Filter">${filters.map(([k,l])=>`<button type="button" data-ifilter="${k}" aria-pressed="${inboxFilter===k}">${l}</button>`).join("")}</div>
     <p class="note-line" style="margin:10px 0 0">${esc(note)}</p></div>
-   <div class="msglist">${list.length?list.map(m=>msgHTML(m)).join(""):'<div class="card"><p class="empty">Nothing in this view for Year '+y+'.</p></div>'}</div>`;
+   ${renderGrouped(list,y)}`;
+}
+function renderGrouped(list,y){
+  if(!list.length)return '<div class="card"><p class="empty">Nothing in this view for Year '+y+'.</p></div>';
+  const w=where();const nowKey=w.term?w.term.key:null;
+  const pinned=list.filter(m=>m.pinned),rest=list.filter(m=>!m.pinned).slice().sort((a,b)=>b.date>a.date?1:b.date<a.date?-1:0);
+  const groups=[];rest.forEach(m=>{const g=weekOf(m.date);const last=groups[groups.length-1];if(last&&last.key===g.key)last.items.push(m);else groups.push(Object.assign({items:[m]},g))});
+  const head=g=>{const isNow=w.term&&g.term===w.term.key&&g.week===w.week;return `<div class="wk"><span>${isNow?"This week":esc(g.label)}${isNow?` <span class="note-line">(week ${w.week})</span>`:""}</span><span class="note-line">${esc(g.sub||"")}</span></div>`};
+  const block=g=>head(g)+`<div class="msglist">${g.items.map(m=>msgHTML(m)).join("")}</div>`;
+  // current term (and the gap before it) stay open; earlier and later terms fold up by term
+  let out=pinned.length?`<div class="wk"><span>Pinned</span></div><div class="msglist">${pinned.map(m=>msgHTML(m)).join("")}</div>`:"";
+  const byTerm=[];groups.forEach(g=>{const tk=(g.term===nowKey||g.key===`gap-${nowKey}`)?"__now":g.term||"other";const last=byTerm[byTerm.length-1];if(last&&last.tk===tk)last.groups.push(g);else byTerm.push({tk,groups:[g]})});
+  byTerm.forEach(b=>{if(b.tk==="__now"){out+=b.groups.map(block).join("")}else{const t=TERMS.find(x=>x.key===b.tk);const n=b.groups.reduce((a,g)=>a+g.items.length,0);
+    out+=`<details class="hist"><summary><span>${esc(t?t.name:"Earlier")}</span><span class="note-line">${n} message${n===1?"":"s"}</span></summary>${b.groups.map(block).join("")}</details>`}});
+  return out;
 }
 function renderJourney(){
   const y=curYear(),w=where();
